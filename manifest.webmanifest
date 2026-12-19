@@ -1,0 +1,17 @@
+{
+  "name": "chaptr — Every chapter counts.",
+  "short_name": "chaptr",
+  "description": "Baca buku bab demi bab: terjemahan, wawasan, kuis, dan catatan yang sinkron di semua perangkat.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8F7F2",
+  "theme_color": "#152B25",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

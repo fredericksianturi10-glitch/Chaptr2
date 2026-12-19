@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#152B25">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="chaptr">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>chaptr</title>
+<meta name="claude:search" content="chaptr adalah platform belajar pribadi yang mengubah buku menjadi pengalaman belajar per bab. Pengguna mengunggah PDF atau EPUB, membaca per halaman dengan terjemahan Indonesia, menyorot dan mencoret, lalu membuka wawasan bab, kuis, podcast AI, dan tanya-jawab bersumber halaman. Tampilan editorial hijau hutan dan gading, mirip rak buku digital premium dengan pendamping belajar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F8F7F2,#0f1915);--ink:light-dark(#202C27,#e7ece9);--mute:light-dark(#66716c,#9aa8a1);--forest:#152B25;--sage:#A7DCC2;--gold:#C9A66B;--pri:light-dark(#152B25,#A7DCC2);--onpri:light-dark(#F8F7F2,#10201b);--card:light-dark(#ffffff,#15221d);--soft:light-dark(#efede5,#1b2a24);--line:light-dark(#20302a1f,#ffffff1c);--side:light-dark(#152B25,#0b1411);--ok:#2f7a57;--bad:#b4473d;--warn:#a5802f;--sh:0 1px 2px #152b250d,0 6px 24px #152b250f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.12;margin:0;letter-spacing:-.01em}
+h4{margin:0;font-weight:600;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:500;font-size:15px}
+button:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+button:disabled{opacity:.5;cursor:default}
+button.pri,button.hl{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+button.ghost{background:transparent;border-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px}
+.small{font-size:13px}.mute{color:var(--mute)}.hide{display:none!important}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh)}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0}
+.eyebrow{font-size:13px;color:var(--mute);font-weight:500;margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+#side{background:var(--side);color:#e9efe9;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 18px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0 6px;min-height:44px}
+.brand svg{width:30px;height:30px;color:var(--sage)}
+.brand b{font:600 26px/1 Lora,serif;letter-spacing:-.02em}.brand b span{color:var(--gold)}
+#snav{display:grid;gap:2px;margin-top:36px}
+#snav button{display:flex;gap:12px;align-items:center;background:transparent;border:0;color:#cfdad4;text-align:left;border-radius:10px;padding:0 12px}
+#snav button svg{width:20px;height:20px;flex:none}
+#snav button:hover{background:#ffffff0d}
+#snav button[aria-current=true]{background:#ffffff14;color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.sfoot{margin-top:auto;padding:0 8px}
+.sfoot .tag{font:italic 17px/1.3 Lora,serif;color:var(--sage);margin:0 0 6px}
+.sfoot .small{color:#9fb1a8}
+#mtop{display:none}
+#bnav{display:none}
+#main{min-width:0;padding-bottom:40px}
+.view{max-width:1180px;margin:0 auto;padding:40px 40px 24px}
+.vh{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.vh h1{font-size:clamp(30px,3.4vw,42px);flex:1 1 300px}
+#banner{background:var(--gold);color:#1d241f}
+#banner .in{max-width:1180px;margin:0 auto;padding:10px 40px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#banner p{margin:0;flex:1}#banner button{min-height:38px;background:#152B25;color:#F8F7F2;border:0}#banner #bannerX{background:transparent;color:#1d241f}
+@media(max-width:900px){
+ #app{grid-template-columns:minmax(0,1fr)}
+ #side{display:none}
+ #mtop{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+ #mtop .brand svg{color:var(--pri)}#mtop .brand b{font-size:22px}
+ #mtop button.ghost{min-height:44px;padding:0 10px}
+ #bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ #bnav button{border:0;background:transparent;display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:11px;min-height:54px;color:var(--mute);border-radius:10px}
+ #bnav button svg{width:22px;height:22px}
+ #bnav button[aria-current=true]{color:var(--pri);font-weight:600}
+ #main{padding-bottom:96px}
+ .view{padding:20px 16px}
+ .vh{margin-bottom:18px}
+ #banner .in{padding:10px 16px}
+}
+</style>
+<div id="app">
+<aside id="side">
+  <button class="brand" data-nav="home" aria-label="chaptr, ke beranda">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5c-3.2-2.3-7-2.9-11-1.8v15.6c4-1.1 7.8-.5 11 1.8 3.2-2.3 7-2.9 11-1.8V7.7c-4-1.1-7.8-.5-11 1.8z"/><path d="M16 9.5v15.6"/></svg>
+    <b>chaptr<span>.</span></b>
+  </button>
+  <nav id="snav" aria-label="Navigasi utama">
+    <button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Beranda</button>
+    <button data-nav="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3v16H5zM10 4h3v16h-3zM15.5 5l3-.8 3.2 15.5-3 .7z"/></svg>Pustaka</button>
+    <button data-nav="pods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Podcast</button>
+    <button data-nav="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progres belajar</button>
+    <button data-nav="rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg>Pengingat</button>
+  </nav>
+  <div class="sfoot"><p class="tag">Every chapter counts.</p><p class="small" id="syncNote">Menyiapkan penyimpanan…</p></div>
+</aside>
+
+<div id="main">
+  <header id="mtop">
+    <button class="brand" data-nav="home" aria-label="chaptr, ke beranda"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5c-3.2-2.3-7-2.9-11-1.8v15.6c4-1.1 7.8-.5 11 1.8 3.2-2.3 7-2.9 11-1.8V7.7c-4-1.1-7.8-.5-11 1.8z"/><path d="M16 9.5v15.6"/></svg><b>chaptr<span>.</span></b></button>
+    <button class="ghost" data-nav="rem" aria-label="Pengingat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg></button>
+  </header>
+  <div id="banner" class="hide"><div class="in"><p id="bannerTxt"></p><button id="bannerGo">Lanjut baca</button><button id="bannerX">Nanti</button></div></div>
+
+<style>
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:40px 0 16px}
+.sh h2{font-size:24px}.sh button.ghost{color:var(--mute);padding:0 6px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:start}
+.hside{display:grid;gap:20px;position:sticky;top:24px}
+.cont{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh)}
+.cont h2{font-size:clamp(26px,3vw,36px);margin:6px 0 4px}
+.cont .chap{font:italic 18px/1.4 Lora,serif;color:var(--mute);margin:14px 0 18px}
+.cont .bar{height:6px;margin:8px 0}
+.cover{aspect-ratio:2/3;border-radius:6px 10px 10px 6px;overflow:hidden;position:relative;box-shadow:0 1px 2px #0002,0 12px 28px #152b2526;background:var(--c,#152B25);color:#f3efe4;display:flex;flex-direction:column;padding:12% 11%;container-type:inline-size}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:5%;background:linear-gradient(90deg,#0003,#0000)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .ct{font:500 13cqi/1.08 Lora,serif;letter-spacing:-.01em}
+.cover .cs{font:italic 6.5cqi/1.3 Lora,serif;opacity:.8;margin-top:5cqi}
+.cover .cr{width:22%;height:1px;background:var(--gold);margin:auto 0 6cqi}
+.cover .ca{font:600 5.4cqi/1.2 Inter,sans-serif;letter-spacing:.02em;opacity:.85}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:22px}
+.bk{background:none;border:0;padding:0;text-align:left;display:grid;gap:10px;min-height:0;border-radius:10px;font-weight:400}
+.bk:hover .cover{transform:translateY(-3px)}.bk .cover{transition:transform .2s}
+.bk b{font:500 15px/1.3 Lora,serif;display:block}.bk .bar{margin-top:6px}
+.goal{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+.goal svg{width:96px;height:96px}
+.goal .num{font:500 30px/1 Lora,serif}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:120px;margin:16px 0 6px}
+.week div{display:grid;grid-template-rows:1fr auto;height:100%;gap:6px;text-align:center}
+.week i{align-self:end;background:var(--sage);border-radius:6px;min-height:4px}.week i.t{background:var(--pri)}
+.week span{font-size:12px;color:var(--mute)}
+.pod{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.pod .cover{width:56px;padding:6px;border-radius:4px 6px 6px 4px}.pod .cover .ct{font-size:16cqi}
+.pod b{font:500 16px/1.3 Lora,serif;display:block}
+.playc{width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--pri);color:var(--onpri);border:0}
+.sample{font-size:12px;color:var(--mute);font-style:italic}
+@media(max-width:1100px){.hgrid{grid-template-columns:minmax(0,1fr)}.hside{position:static;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:600px){.cont{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:18px}.cont .chap{font-size:15px;margin:6px 0 10px}.cont .acts{grid-column:1/-1}.shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.sh{margin:28px 0 12px}.sh h2{font-size:20px}}
+</style>
+<section id="v-home" class="view">
+  <div class="vh"><div><p class="eyebrow" id="hDate"></p><h1 id="hGreet">Selamat datang</h1></div></div>
+  <div class="hgrid">
+    <div>
+      <section id="hCont" class="cont"></section>
+      <div class="sh"><h2>Pustakamu</h2><button class="ghost" data-nav="lib">Lihat semua →</button></div>
+      <div id="hShelf" class="shelf"></div>
+      <div class="sh"><h2>Podcast terbaru</h2><button class="ghost" data-nav="pods">Semua podcast →</button></div>
+      <div id="hPods"></div>
+    </div>
+    <aside class="hside">
+      <section class="card" id="hGoal"></section>
+      <section class="card" id="hWeek"></section>
+    </aside>
+  </div>
+</section>
+
+<style>
+.upbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--pri);color:var(--onpri);font-weight:500;cursor:pointer;font-size:15px}
+.upbtn input{position:absolute;opacity:0;width:1px;height:1px}
+.upl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:20px;display:grid;gap:8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tools input{flex:1 1 240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:36px 28px;margin-top:22px}
+.grid .meta{font-size:13px;color:var(--mute)}
+.dropz{margin-top:40px;border:1.5px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--mute)}
+.dropz.over{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--ink)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}}
+</style>
+<section id="v-lib" class="view hide">
+  <div class="vh"><h1>Pustaka</h1><label class="upbtn">Unggah PDF atau EPUB<input id="file" type="file" accept=".pdf,.epub,.txt,application/pdf,application/epub+zip,text/plain"></label></div>
+  <div id="prog" class="hide upl"><span id="progTxt" class="small">Membaca…</span><div class="bar"><i id="progBar"></i></div></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Cari judul atau penulis" aria-label="Cari buku">
+    <select id="fil" aria-label="Filter"><option value="all">Semua buku</option><option value="reading">Sedang dibaca</option><option value="new">Belum dimulai</option><option value="done">Selesai</option></select>
+    <select id="srt" aria-label="Urutkan"><option value="recent">Terakhir dibaca</option><option value="added">Baru ditambahkan</option><option value="title">Judul A–Z</option><option value="progress">Progres</option></select>
+  </div>
+  <p id="shelfMsg" class="small mute">Memuat pustaka…</p>
+  <div id="grid" class="grid"></div>
+  <div id="drop" class="dropz">Seret file PDF atau EPUB ke sini untuk menambah buku</div>
+</section>
+
+<style>
+.crumb{background:none;border:0;padding:0 4px;color:var(--mute);min-height:40px;font-weight:500;margin:0 0 12px -4px}
+.ovh{display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px;align-items:start}
+.ovh h1{font-size:clamp(32px,4vw,48px)}
+.ovh .sub{font:italic 20px/1.4 Lora,serif;color:var(--mute);margin:8px 0 4px}
+.ovh .desc{font:18px/1.65 Lora,serif;max-width:62ch;margin:18px 0}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 22px;padding:16px 0;border-block:1px solid var(--line)}
+.facts b{display:block;font:500 24px/1.1 Lora,serif}.facts span{font-size:13px;color:var(--mute)}
+.ovg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:44px;align-items:start}
+.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.toc li{border-bottom:1px solid var(--line)}
+.toc .tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;width:100%;background:none;border:0;border-radius:0;text-align:left;font-weight:400;min-height:64px}
+.toc .tr:hover{background:color-mix(in srgb,var(--sage) 14%,transparent)}
+.toc .st{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.toc .st.done{background:var(--pri);border-color:var(--pri);color:var(--onpri)}.toc .st.part{border-color:var(--gold);background:conic-gradient(var(--gold) var(--p),transparent 0)}
+.toc b{font:500 18px/1.3 Lora,serif;display:block}
+.toc .ind{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tg{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tg.on{background:color-mix(in srgb,var(--sage) 35%,transparent);border-color:transparent;color:var(--ink)}
+.toc .pg{font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:900px){.ovh{grid-template-columns:120px minmax(0,1fr);gap:20px}.ovh .desc{font-size:16px}.ovg{grid-template-columns:minmax(0,1fr)}.ovh .acts{grid-column:1/-1}}
+@media(max-width:600px){.ovh .facts{gap:18px}.ovh .info{grid-column:1/-1}}
+</style>
+<section id="v-bk" class="view hide"><div id="bkBody"></div></section>
+
+<style>
+.chh{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+.chh h1{font-size:clamp(28px,3.4vw,40px);flex:1 1 320px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:28px;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:0;background:none;color:var(--mute);border-bottom:2px solid transparent;padding:0 14px;min-height:48px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold);font-weight:600}
+#pane{max-width:820px}
+#pane h3{font-size:26px;margin-bottom:6px}
+#pane .card{margin-top:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--card)}
+.seg button{border:0;min-height:38px;border-radius:9px;background:none;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+.big{font:500 23px/1.4 Lora,serif;margin:0 0 6px}
+.mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sage) 70%,transparent) 62%)}
+ul.pts{padding-left:20px}ul.pts li{margin:8px 0}
+.sec{margin-top:32px}.sec>h4{font:600 13px Inter,sans-serif;color:var(--mute);margin-bottom:10px;letter-spacing:.01em}
+dl.defs{margin:0;display:grid;gap:12px}dl.defs dt{font:600 16px Lora,serif}dl.defs dd{margin:2px 0 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;height:auto;font-weight:400;border-radius:12px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.msg{padding:12px 16px;border-radius:16px;margin:10px 0;max-width:88%;white-space:pre-wrap;line-height:1.6}
+.msg.u{background:var(--pri);color:var(--onpri);margin-left:auto;border-bottom-right-radius:4px}
+.msg.a{background:var(--soft);border-bottom-left-radius:4px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.sugg button{min-height:38px;font-size:14px;border-radius:99px;background:var(--soft);border-color:transparent;font-weight:400}
+.line{padding:10px 12px;border-radius:12px;margin:4px 0}.line b{display:inline-block;min-width:58px;font-size:13px;color:var(--mute)}
+.line.now{background:color-mix(in srgb,var(--sage) 35%,transparent)}
+.line textarea{width:100%;margin-top:6px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;gap:8px;align-items:center;margin:6px 0}
+.mast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mast div{background:var(--soft);border-radius:14px;padding:14px}.mast b{display:block;font:500 28px/1 Lora,serif}.mast span{font-size:13px;color:var(--mute)}
+.hist{list-style:none;padding:0;margin:0}.hist li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.player{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center}
+.player h3{margin:4px 0}
+.wave{display:flex;align-items:center;gap:2px;height:64px;margin:16px 0 8px;cursor:pointer}
+.wave i{flex:1;background:color-mix(in srgb,var(--sage) 60%,transparent);border-radius:2px}.wave i.p{background:var(--pri)}
+.pctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pctl .playc{width:52px;height:52px}
+.plist{list-style:none;padding:0;margin:0}.plist li button{width:100%;display:flex;justify-content:space-between;gap:12px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:12px 4px;font-weight:400}
+.plist li button[aria-current=true]{font-weight:600}
+@media(max-width:600px){.player{grid-template-columns:80px minmax(0,1fr);gap:14px}.mast b{font-size:22px}.ed{grid-template-columns:minmax(0,1fr) 70px}.ed button{grid-column:1/-1}}
+</style>
+<section id="v-ch" class="view hide">
+  <button class="crumb" id="chBack">← </button>
+  <div id="chHead"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="pane"></div>
+</section>
+
+<section id="v-edit" class="view hide"><button class="crumb" id="edBack">← Kembali ke buku</button><div id="editPane"></div></section>
+
+<section id="v-pods" class="view hide">
+  <div class="vh"><div><p class="eyebrow">Episode per bab, dibuat AI dari isi buku</p><h1>Podcast</h1></div></div>
+  <div id="podsList"></div>
+</section>
+
+<style>
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.kpi div{background:var(--card);padding:20px}.kpi b{display:block;font:500 34px/1 Lora,serif}.kpi span{font-size:13px;color:var(--mute)}
+.pg2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.days30{display:flex;align-items:flex-end;gap:3px;height:140px;margin:16px 0 6px;border-bottom:1px solid var(--line)}
+.days30 i{flex:1;background:var(--sage);border-radius:3px 3px 0 0;min-height:3px}.days30 i.t{background:var(--pri)}
+.mrow{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow b{font:500 15px/1.3 Lora,serif}
+.msegs{display:flex;gap:3px}.msegs i{flex:1;height:14px;border-radius:3px;background:var(--line)}
+.msegs i.m1{background:color-mix(in srgb,var(--gold) 55%,transparent)}.msegs i.m2{background:var(--sage)}.msegs i.m3{background:var(--pri)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media(max-width:900px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.pg2{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-prog" class="view hide">
+  <div class="vh"><div><p class="eyebrow">Semua buku</p><h1>Progres belajar</h1></div></div>
+  <div id="progBody"></div>
+</section>
+
+<style>
+#v-rem .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.days{display:flex;gap:6px;flex-wrap:wrap}.days button{min-width:52px;padding:0 10px}
+.days button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.fld{display:grid;gap:6px;margin:14px 0}.fld>span{font-weight:500;font-size:14px}
+.rem{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0}
+.rem .when{font:500 26px Lora,serif;min-width:76px}.rem .what{flex:1 1 180px}
+@media(max-width:860px){#v-rem .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-rem" class="view hide">
+  <div class="vh"><div><p class="eyebrow">Jaga ritme membaca</p><h1>Pengingat</h1></div></div>
+  <div class="cols">
+    <section class="card">
+      <p class="mute" style="margin-top:0">Pilih hari dan jam. Saat chaptr dibuka setelah jam itu, muncul pengingat dengan tombol langsung ke halaman terakhir. Supaya HP berbunyi, tambahkan ke kalender HP lewat file .ics.</p>
+      <div class="fld"><span>Hari</span><div class="days" id="days"></div></div>
+      <div class="fld"><span>Jam</span><input id="remTime" type="time" value="20:00"></div>
+      <div class="fld"><span>Buku</span><select id="remBook"></select></div>
+      <div class="fld"><span>Pesan</span><input id="remMsg" placeholder="Satu bab sebelum tidur"></div>
+      <button id="remAdd" class="pri">Simpan pengingat</button>
+    </section>
+    <section>
+      <h2 style="font-size:24px;margin-bottom:6px">Jadwal aktif</h2>
+      <div id="remList"></div>
+      <div id="icsBox" class="card hide"><p class="small">Download tidak tersedia di sini. Salin teks ini, simpan sebagai <b>pengingat-baca.ics</b>, lalu buka di HP.</p><textarea id="icsTxt" rows="8" style="width:100%"></textarea><button id="icsCopy">Salin</button></div>
+    </section>
+  </div>
+</section>
+</div>
+
+<nav id="bnav" aria-label="Navigasi">
+  <button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Beranda</button>
+  <button data-nav="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3v16H5zM10 4h3v16h-3zM15.5 5l3-.8 3.2 15.5-3 .7z"/></svg>Pustaka</button>
+  <button data-nav="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.4-1.7-5.3-2.2-8.3-1.4v11.7c3-.8 5.9-.3 8.3 1.4 2.4-1.7 5.3-2.2 8.3-1.4V5.6C17.3 4.8 14.4 5.3 12 7zM12 7v11.7"/></svg>Baca</button>
+  <button data-nav="pods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Podcast</button>
+  <button data-nav="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progres</button>
+</nav>
+</div>
+
+<style>
+:root{--band:var(--pri);--bandink:var(--onpri);--acc:var(--gold)}
+#rd{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--pb);color:var(--pi);--pb:var(--bg);--pi:var(--ink)}
+#rd.sepia{--pb:#f4ecd8;--pi:#3d3326}
+#rd.night{--pb:#0e1613;--pi:#d9e2dd}
+#rd.light{--pb:#fffefa;--pi:#202C27}
+#rd .rt{display:flex;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid color-mix(in srgb,var(--pi) 12%,transparent);overflow-x:auto;scrollbar-width:none}
+#rd .rt>*{flex:none}
+#rd .rt button{background:transparent;border-color:transparent;color:inherit;padding:0 12px;font-size:14px}
+#rd .rt button:hover{background:color-mix(in srgb,var(--pi) 7%,transparent)}
+#rd .rt .t{flex:1 1 auto;min-width:80px;font:italic 15px Lora,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8;padding:0 8px}
+#rd .seg{background:transparent;border-color:color-mix(in srgb,var(--pi) 18%,transparent)}
+#rd .seg button{min-height:34px;padding:0 12px}
+#rd .seg button[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+#rdMid{flex:1;display:flex;min-height:0;position:relative}
+#rdNav{width:290px;flex:none;border-right:1px solid color-mix(in srgb,var(--pi) 12%,transparent);overflow-y:auto;padding:18px 12px;display:none}
+#rd.navopen #rdNav{display:block}
+#rdNav h4{font:600 13px Inter,sans-serif;color:color-mix(in srgb,var(--pi) 65%,transparent);margin:4px 8px 12px}
+#rdNav ol{list-style:none;margin:0;padding:0}
+#rdNav li button{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 8px;color:inherit;font-weight:400;min-height:52px}
+#rdNav li button[aria-current=true]{background:color-mix(in srgb,var(--sage) 28%,transparent)}
+#rdNav li b{font:500 15px/1.3 Lora,serif;display:block}#rdNav li span.pg{font-size:12px;opacity:.65}
+#rdNav .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--pi) 35%,transparent);margin-top:5px}
+#rdNav .dot.done{background:var(--sage);border-color:var(--sage)}#rdNav .dot.part{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 40%,transparent)}
+#rdBody{flex:1;overflow-y:auto;padding:48px 20px 56px}
+#rdText{max-width:660px;margin:0 auto;font-family:Lora,Georgia,serif;font-size:var(--fs,19px);line-height:var(--lh,1.75)}
+#rdText p{margin:0 0 1.05em}
+#rdText .trn{font-family:Inter,sans-serif;font-size:13px;opacity:.7;margin:0 0 1.4em}
+#rdText mark#hlm{background:var(--gold);color:#1d241f;padding:0 2px;border-radius:3px}
+#rdText .hlbar{font-family:Inter,sans-serif;font-size:14px;display:grid;gap:6px;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;margin-bottom:1.4em;background:color-mix(in srgb,var(--gold) 12%,transparent)}
+#rdText .hlbar span:first-of-type{font-family:Lora,serif}#rdText .hlbar button{justify-self:start;min-height:36px;background:transparent;color:inherit}
+#rdText .empty{font-family:Inter,sans-serif;font-size:15px;opacity:.7}
+#rdCanvas{display:block;margin:0 auto;max-width:100%;box-shadow:0 2px 20px #0002;background:#fff;border-radius:4px}
+#rd .rb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid color-mix(in srgb,var(--pi) 12%,transparent)}
+#rd .rb button{min-height:48px;min-width:56px;font-size:22px;background:transparent;color:inherit;border-color:color-mix(in srgb,var(--pi) 18%,transparent);border-radius:14px}
+#rd .mid{text-align:center;font-size:13px;opacity:.85}
+#rd input[type=range]{width:100%;min-height:28px;padding:0;border:0;background:none;accent-color:var(--gold)}
+.pnl{position:absolute;top:58px;right:14px;max-height:75vh;overflow:auto;width:min(340px,calc(100% - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 18px 48px #0003;z-index:2}
+.pnl ul{list-style:none;padding:0;margin:0}.pnl li{margin:6px 0}.pnl li button{width:100%;text-align:left;height:auto;padding:10px 12px;font-weight:400}
+#rdSet .row{margin-bottom:12px}
+#rdAI .aib{display:grid;gap:8px}#rdAI .aib button{text-align:left;font-weight:500;height:auto;padding:10px 14px;min-height:52px}
+#rdAI .aib span{display:block;font-size:12px;color:var(--mute);font-weight:400}
+#aiOut{background:var(--soft);border-radius:12px;padding:12px;margin-top:10px;font-size:15px;white-space:pre-wrap}
+#penBtn[aria-pressed=true],#bm[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 35%,transparent)!important}
+#rdNavBtn[aria-pressed=true]{background:color-mix(in srgb,var(--sage) 35%,transparent)!important}
+#rdPage{position:relative}
+#rdShade{position:absolute;inset:0;z-index:1;background:#0002}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.ph h4{flex:1;margin:0!important;font:600 16px Lora,serif}
+.ph .x{min-height:40px;padding:0 12px;font-size:14px;background:var(--soft);border-color:transparent}
+#ink{position:absolute;left:0;top:0;pointer-events:none;touch-action:auto}
+#rd.pen #ink{pointer-events:auto;touch-action:none;cursor:crosshair}#rd.pen #rdText{user-select:none;-webkit-user-select:none}
+#penBar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink)}
+#penBar button{min-height:40px;padding:0 10px;font-size:14px}#penBar [aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.pc{width:44px;padding:0!important;display:grid;place-items:center}.pc i{width:20px;height:20px;border-radius:50%;display:block}
+#penBar .pc[aria-pressed=true]{background:var(--soft);outline:2px solid var(--gold)}
+mark.an{color:inherit;border-radius:3px;padding:0 1px;cursor:pointer}
+.c-y{--hc:#C9A66B}.c-g{--hc:#A7DCC2}.c-b{--hc:#9cc3e6}.c-p{--hc:#e7a6b8}
+#rdText mark.an{background:color-mix(in srgb,var(--hc) 60%,transparent)}mark.an.nt{text-decoration:underline dotted 2px;text-underline-offset:4px}
+#selBar{position:fixed;z-index:25;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100vw - 16px);background:#152B25;padding:6px;border-radius:14px;box-shadow:0 10px 28px #0004}
+#selBar button{min-height:40px;padding:0 10px;font-size:14px;background:transparent;color:#F8F7F2;border-color:#ffffff26}
+button.sw{border-left:5px solid var(--hc)!important}
+#anBox{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));max-height:70vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 18px 48px #0004;z-index:3;display:grid;gap:10px}
+#anBox blockquote{margin:0;padding:6px 12px;border-left:3px solid var(--gold);font-family:Lora,serif;max-height:8em;overflow:auto}
+#anBox textarea{width:100%}#anBox [aria-pressed=true]{background:var(--soft);font-weight:600;outline:2px solid var(--hc)}
+#anAI{background:var(--soft);border-radius:12px;padding:10px;font-size:15px;white-space:pre-wrap}
+#ticks{position:relative;height:6px;margin:4px 6px 0}#ticks i{position:absolute;top:0;width:3px;height:6px;border-radius:2px;background:#9cc3e6;transform:translateX(-1px)}
+#ticks i.hl{background:var(--gold)}#ticks i.bm{background:var(--bad)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#152B25;color:#F8F7F2;padding:10px 16px;border-radius:12px;z-index:30;font-size:14px;box-shadow:0 8px 24px #0003}
+@media(max-width:900px){#rdNav{position:absolute;inset:0 auto 0 0;width:min(320px,86%);z-index:4;background:var(--card);color:var(--ink);box-shadow:8px 0 32px #0003}}
+@media(max-width:600px){.pnl{top:auto!important;bottom:0;right:0!important;left:0;width:100%!important;max-height:78vh;border-radius:20px 20px 0 0}#anBox{bottom:0;width:100%;border-radius:20px 20px 0 0;max-height:80vh}#rd .rt{padding:6px 8px;flex-wrap:wrap;overflow:visible;gap:2px}#rd .rt .t{display:none}#rd .rt button{padding:0 10px}#rdBody{padding:24px 20px 30px}}
+</style>
+<div id="rd" class="hide" role="dialog" aria-label="Reading Studio">
+  <div class="rt">
+    <button id="rdClose" aria-label="Kembali">← Kembali</button>
+    <button id="rdNavBtn" aria-pressed="false" title="Daftar isi">☰ Bab</button>
+    <span class="t" id="rdTitle"></span>
+    <div class="seg hide" id="rdTr" role="group" aria-label="Bahasa"><button data-tr="orig" id="trO" aria-pressed="true">Asli</button><button data-tr="id" id="trI" aria-pressed="false">Indonesia</button></div>
+    <button id="rdMode" class="hide">Halaman asli</button>
+    <button id="aiBtn" aria-expanded="false">✦ Alat AI</button>
+    <button id="bm" aria-pressed="false" title="Tandai halaman ini">Tandai</button>
+    <button id="penBtn" aria-pressed="false" title="Menulis dengan pena">Pena</button>
+    <button id="rdMarksBtn" aria-expanded="false">Catatan</button>
+    <button id="rdSetBtn" aria-expanded="false" title="Ukuran huruf, jarak baris, dan tema">Aa Tampilan</button>
+  </div>
+  <div id="rdShade" class="hide"></div>
+  <div id="rdSet" class="hide pnl">
+    <div class="ph"><h4>Tampilan</h4><button class="x" data-close>Tutup ✕</button></div>
+    <div class="row"><span style="flex:1">Ukuran huruf</span><button id="fsM">A−</button><button id="fsP">A+</button></div>
+    <div class="row"><span style="flex:1">Jarak baris</span><select id="lhSel"><option value="1.55">Rapat</option><option value="1.75">Normal</option><option value="2">Lega</option></select></div>
+    <div class="row"><button data-th="auto">Ikuti app</button><button data-th="light">Terang</button><button data-th="sepia">Sepia</button><button data-th="night">Gelap</button></div>
+  </div>
+  <div id="rdMarks" class="hide pnl"><div class="ph"><h4>Sorotan & catatan</h4><button class="x" data-close>Tutup ✕</button></div><ul id="annList"></ul><h4 style="margin:16px 0 8px">Halaman ditandai</h4><ul id="markList"></ul></div>
+  <div id="rdAI" class="hide pnl"><div class="ph"><h4>Alat belajar bab ini</h4><button class="x" data-close>Tutup ✕</button></div>
+    <div class="aib">
+      <button data-aitab="sum">Wawasan bab<span>Ringkasan, poin kunci, konsep, dan penerapan</span></button>
+      <button data-aitab="quiz">Uji pemahaman<span>Kuis pilihan ganda dengan pembahasan</span></button>
+      <button data-aitab="pod">Podcast bab<span>Dengarkan obrolan dua host tentang bab ini</span></button>
+      <button data-aitab="qa">Tanya Chaptr<span>Tanya jawab dengan rujukan halaman</span></button>
+      <button id="aiExplain">Jelaskan halaman ini<span>Penjelasan sederhana untuk halaman yang sedang dibuka</span></button>
+    </div><div id="aiOut" class="hide"></div></div>
+  <div id="penBar" class="hide"><span id="penCols" class="row"></span><button data-pw="2">Tipis</button><button data-pw="3">Sedang</button><button data-pw="6">Tebal</button><button id="penErase" aria-pressed="false">Penghapus</button><button id="penUndo">Urungkan</button><button id="penClear">Hapus coretan halaman</button><button id="penDone" class="pri">Selesai</button></div>
+  <div id="rdMid">
+    <aside id="rdNav" aria-label="Daftar isi"><div class="ph"><h4>Daftar isi</h4><button class="x" id="rdNavX">Tutup ✕</button></div><ol id="rdNavList"></ol></aside>
+    <div id="rdBody"><div id="rdPage"><div id="rdText"></div><canvas id="rdCanvas" class="hide"></canvas><canvas id="ink"></canvas></div></div>
+  </div>
+  <div id="selBar" class="hide" role="toolbar" aria-label="Aksi untuk teks terpilih"><button data-c="y" class="sw c-y">Penting</button><button data-c="g" class="sw c-g">Ide</button><button data-c="b" class="sw c-b">Istilah</button><button data-c="p" class="sw c-p">Pertanyaan</button><button data-act="note">Catatan</button><button data-act="ai">Jelaskan</button><button data-act="copy">Salin</button></div>
+  <div id="anBox" class="hide" role="dialog" aria-label="Sorotan dan catatan"><div class="ph"><h4>Sorotan & catatan</h4><button class="x" data-close>Tutup ✕</button></div><blockquote id="anQ"></blockquote><div class="row" id="anCols"></div>
+   <div id="anAI" class="hide"><b class="small">Penjelasan Claude</b><div id="anAIt"></div><button id="anAIuse" class="hide small">Tambahkan ke catatan</button></div>
+   <textarea id="anNote" rows="3" placeholder="Tulis pendapat, pertanyaan, atau hubungannya dengan pekerjaanmu…"></textarea>
+   <div class="row"><button class="pri" id="anSave">Simpan</button><button id="anDel" class="hide">Hapus sorotan</button><button id="anClose">Tutup</button></div></div>
+  <div class="rb">
+    <button id="prev" aria-label="Halaman sebelumnya">‹</button>
+    <div class="mid"><div id="rdInfo"></div><div id="ticks" aria-hidden="true"></div><input id="rdRange" type="range" min="1" value="1" aria-label="Ke halaman"></div>
+    <button id="next" aria-label="Halaman berikutnya">›</button>
+  </div>
+</div>
+
+<style>
+ul.cls{list-style:none;padding:0;margin:8px 0}
+.cl{padding:10px 12px;border-radius:12px;margin:6px 0;border-left:3px solid transparent}
+.cl.ok{border-left-color:var(--sage)}.cl.warn{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent)}.cl.bad{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.cl.bad .ct{text-decoration:underline wavy color-mix(in srgb,var(--bad) 60%,transparent);text-underline-offset:4px}.cl.fl{border-left-color:var(--bad);opacity:.75}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin:0 4px;vertical-align:middle}
+.pill.ok{background:color-mix(in srgb,var(--sage) 45%,transparent);color:light-dark(#1f4a37,#cdeedd)}.pill.warn{background:color-mix(in srgb,var(--gold) 30%,transparent);color:light-dark(#6b521f,#ecd3a3)}.pill.bad,.pill.fl{background:color-mix(in srgb,var(--bad) 18%,transparent);color:light-dark(#8a2f27,#f2aaa2)}
+button.ref{min-height:30px;padding:0 10px;font-size:12px;border-radius:99px;vertical-align:middle;background:var(--soft);border-color:transparent}
+details.srcd{margin-top:6px;font-size:14px}details.srcd summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:28px}
+details.srcd blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--gold);font-family:Lora,serif}
+.qid{display:block;font-family:Inter,sans-serif;font-size:13px;color:var(--mute);margin-top:4px}
+details.srcd ul{margin:4px 0;padding-left:18px;font-size:13px}
+.flagbtn{min-height:34px;font-size:13px}.flagbtn[aria-pressed=true]{background:color-mix(in srgb,var(--bad) 14%,transparent);border-color:var(--bad)}
+.rep{border-radius:16px;padding:14px 18px;margin-top:16px;border:1px solid var(--line);background:var(--card)}
+.rep.warn{border-color:color-mix(in srgb,var(--gold) 50%,transparent)}.rep.bad{border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.rep .nums{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.rep .nums b{font:500 22px Lora,serif;margin-right:4px}
+.rep p{margin:6px 0}.rep button{min-height:36px}
+.warnline{background:color-mix(in srgb,var(--bad) 10%,transparent);border-left:3px solid var(--bad);padding:8px 12px;border-radius:8px;font-size:14px;margin:4px 0 8px}
+#act h4{margin:0 0 12px;font:500 19px Lora,serif}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kpis b{display:block;font:500 28px/1 Lora,serif}.kpis span{font-size:12px;color:var(--mute)}
+.kpis.sm b{font-size:20px}
+.spark{display:flex;align-items:flex-end;gap:3px;height:54px;margin-top:14px;border-bottom:1px solid var(--line)}
+.spark i{flex:1;background:var(--line);border-radius:3px 3px 0 0}.spark i.on{background:var(--sage)}.spark i.t{outline:2px solid var(--gold)}
+.chip{min-height:38px;border-radius:99px;font-size:14px}.chip[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+.nitem{border:1px solid var(--line);border-left:5px solid var(--hc,var(--gold));border-radius:14px;padding:12px 16px;margin:10px 0;background:var(--card);display:block;width:100%;text-align:left;height:auto;font-weight:400}
+.nitem blockquote{margin:0 0 6px;font-family:Lora,serif}.nitem p{margin:4px 0 8px}
+</style>
+<div id="toast" class="hide" role="status"></div>
+<style>
+#login{position:fixed;inset:0;z-index:50;background:var(--side);color:#e9efe9;display:grid;place-items:center;padding:24px;overflow:auto}
+#login .box{width:min(400px,100%)}
+#login .brand svg{color:var(--sage)}#login h1{font-size:34px;margin:28px 0 8px;color:#fff}
+#login p{color:#bfcdc6}#login .tag{font:italic 18px Lora,serif;color:var(--sage)}
+#login input{width:100%;margin:14px 0 6px;background:#ffffff10;border-color:#ffffff30;color:#fff}
+#login button{width:100%;margin-top:8px;background:var(--sage);color:#152B25;border-color:var(--sage)}
+#loginMsg{min-height:1.5em;font-size:14px}
+.bkup .row{margin-top:12px}
+</style>
+<div id="login" class="hide"><div class="box">
+  <div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5c-3.2-2.3-7-2.9-11-1.8v15.6c4-1.1 7.8-.5 11 1.8 3.2-2.3 7-2.9 11-1.8V7.7c-4-1.1-7.8-.5-11 1.8z"/><path d="M16 9.5v15.6"/></svg><b>chaptr<span>.</span></b></div>
+  <h1>Selamat datang kembali</h1>
+  <p class="tag">Every chapter counts.</p>
+  <form id="loginF"><input id="loginPass" type="password" required placeholder="Kata sandi chaptr" aria-label="Kata sandi" autocomplete="current-password"><button>Buka chaptr</button></form>
+  <p id="loginMsg"></p>
+</div></div>
+<script>
+/* Versi pribadi: dikunci kata sandi, data di perangkat (IndexedDB), AI via /api/claude */
+(()=>{
+ const $=s=>document.querySelector(s);let resolveReady,started=false;const ready=new Promise(r=>resolveReady=r);
+ const TK='chaptr_token',msg=t=>{$('#loginMsg').textContent=t};
+ const lock=t=>{localStorage.removeItem(TK);$('#login').classList.remove('hide');if(t)msg(t);setTimeout(()=>$('#loginPass').focus(),50)};
+ function start(){$('#login').classList.add('hide');if(started)return;started=true;
+  const k=document.createElement('button');k.className='ghost small';k.textContent='Kunci aplikasi';k.style.cssText='color:#9fb1a8;padding:0;min-height:36px;text-align:left';k.onclick=()=>lock();document.querySelector('.sfoot')?.appendChild(k);
+  const mk=document.createElement('button');mk.className='ghost small';mk.textContent='Kunci';mk.onclick=()=>lock();document.querySelector('#mtop')?.appendChild(mk);
+  try{navigator.storage?.persist?.()}catch(e){}
+  resolveReady()}
+ $('#loginF').onsubmit=async e=>{e.preventDefault();msg('Memeriksa…');
+  try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('#loginPass').value})});const j=await r.json().catch(()=>({}));
+   if(!r.ok){msg(j.error||'Gagal masuk');return}localStorage.setItem(TK,j.token);$('#loginPass').value='';msg('');start()}
+  catch(x){msg('Tidak ada koneksi. Sambungkan internet untuk masuk pertama kali.')}};
+
+ /* penyimpanan di perangkat: IndexedDB */
+ const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('chaptr',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('docs').createIndex('col','col');d.createObjectStore('files')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+ let dbp=null;const idb=()=>dbp||(dbp=open());
+ const tx=async(store,mode,fn)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction(store,mode),s=t.objectStore(store);let out;const q=fn(s);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>ok(out);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})};
+ const dbImpl={
+  collection(col){return {async get(){const rows=await tx('docs','readonly',s=>s.index('col').getAll(col));return {docs:(rows||[]).map(r=>({id:r.id,data:()=>r.data}))}}}},
+  doc(path){const i=path.indexOf('/'),col=path.slice(0,i),id=path.slice(i+1);return {async set(obj){await tx('docs','readwrite',s=>s.put({col,id,data:JSON.parse(JSON.stringify(obj))},path))},async delete(){await tx('docs','readwrite',s=>s.delete(path))}}}
+ };
+ const assetsImpl={async upload(blob){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);await tx('files','readwrite',s=>s.put(blob,id));return {id,url:null,sizeBytes:blob.size,contentType:blob.type}}};
+ window.__assetFetch=async id=>{const b=await tx('files','readonly',s=>s.get(id));if(!b)throw new Error('File tidak ditemukan di perangkat ini');return new Response(b)};
+ const cache={};
+ window.__assetURL=(id,cb)=>{if(cache[id])return cache[id];if(cache[id]===undefined){cache[id]=null;window.__assetFetch(id).then(r=>r.blob()).then(b=>{cache[id]=URL.createObjectURL(b);cb&&cb()}).catch(()=>{})}return null};
+
+ /* AI lewat fungsi server */
+ async function callAI(input,opts={}){
+  const messages=typeof input==='string'?[{role:'user',content:input}]:input;
+  const r=await fetch('/api/claude',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+(localStorage.getItem(TK)||'')},body:JSON.stringify({messages,tier:opts.modelTier||'default'})});
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401){lock(j.error||'Sesi habis, masukkan kata sandi lagi');const e=new Error('auth');e.code='not_granted';throw e}
+  if(!r.ok){const e=new Error(j.error||'Gagal');e.code=r.status===429?'rate_limited':'error';throw e}
+  opts.onText&&opts.onText({text:j.text,delta:j.text});return {text:j.text||'',truncated:j.stop==='max_tokens'};
+ }
+ function parseJSON(t){t=String(t).trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a)return JSON.parse(t.slice(a,b+1));throw Object.assign(new Error('json'),{code:'bad_json'})}}
+ const sampleImpl=Object.assign((i,o)=>callAI(i,o),{json:async(i,o)=>parseJSON((await callAI(i,o)).text),limits:async()=>({images:false,webSearch:false})});
+ const save=(name,blob)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
+ const dlImpl={async save({filename,data}){save(filename,data instanceof Blob?data:new Blob([data],{type:/\.ics$/.test(filename)?'text/calendar':'text/plain;charset=utf-8'}))}};
+
+ /* cadangan & pemulihan */
+ const toB64=b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)});
+ async function backup(btn){
+  btn.disabled=true;btn.textContent='Menyiapkan…';
+  try{const docs=await tx('docs','readonly',s=>s.getAll());const keys=await tx('files','readonly',s=>s.getAllKeys());const files=[];
+   for(const k of keys){const b=await tx('files','readonly',s=>s.get(k));files.push({id:k,type:b.type,d:await toB64(b)})}
+   const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('bcs_'))ls[k]=localStorage.getItem(k)}
+   save(`chaptr-cadangan-${new Date().toLocaleDateString('sv')}.json`,new Blob([JSON.stringify({app:'chaptr',v:1,at:Date.now(),docs,files,ls})],{type:'application/json'}))}
+  catch(e){alert('Gagal membuat cadangan: '+e.message)}
+  btn.disabled=false;btn.textContent='Unduh cadangan';
+ }
+ async function restore(file,note){
+  note.textContent='Memulihkan…';
+  try{const j=JSON.parse(await file.text());if(j.app!=='chaptr')throw new Error('Bukan file cadangan chaptr');
+   await tx('docs','readwrite',s=>s.clear());await tx('files','readwrite',s=>s.clear());
+   for(const r of j.docs)await tx('docs','readwrite',s=>s.put(r,r.col+'/'+r.id));
+   for(const f of j.files){const b=await (await fetch(f.d)).blob();await tx('files','readwrite',s=>s.put(b,f.id))}
+   Object.entries(j.ls||{}).forEach(([k,v])=>localStorage.setItem(k,v));
+   note.textContent='Selesai. Memuat ulang…';setTimeout(()=>location.reload(),800)}
+  catch(e){note.textContent='Gagal: '+e.message}
+ }
+ function backupCard(){
+  const sec=document.querySelector('#v-prog');if(!sec||sec.querySelector('.bkup'))return;
+  const c=document.createElement('section');c.className='card bkup';c.style.marginTop='24px';
+  c.innerHTML='<h4>Cadangan data</h4><p class="small mute" style="margin:6px 0 0">Buku, progres, sorotan, dan catatan tersimpan di perangkat ini saja. Unduh cadangan secara berkala. File cadangan juga bisa dipakai untuk memindahkan data ke perangkat lain: unduh di sini, lalu pulihkan di perangkat tujuan.</p><p class="small mute" id="bkUse"></p><div class="row"><button class="pri" id="bkDl">Unduh cadangan</button><button id="bkUp">Pulihkan dari file</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div><p class="small" id="bkNote"></p>';
+  sec.appendChild(c);
+  c.querySelector('#bkDl').onclick=e=>backup(e.target);
+  const up=c.querySelector('#bkUp'),fi=c.querySelector('#bkFile'),note=c.querySelector('#bkNote');
+  up.onclick=()=>{if(up.dataset.sure!=='1'){up.dataset.sure='1';up.textContent='Data di perangkat ini akan diganti. Lanjut?';return}up.dataset.sure='';up.textContent='Pulihkan dari file';fi.click()};
+  fi.onchange=()=>{if(fi.files[0])restore(fi.files[0],note);fi.value=''};
+  navigator.storage?.estimate?.().then(e=>{c.querySelector('#bkUse').textContent=`Terpakai ${Math.round(e.usage/1048576)} MB di perangkat ini.`}).catch(()=>{});
+ }
+ backupCard();
+
+ const caps={db:dbImpl,assets:assetsImpl,sample:sampleImpl,downloads:dlImpl,tts:null};
+ window.claude={use:async n=>{await ready;return caps[n]??null}};
+ if(localStorage.getItem(TK))start();else lock();
+})();
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const DAYS=[['MO','Sen'],['TU','Sel'],['WE','Rab'],['TH','Kam'],['FR','Jum'],['SA','Sab'],['SU','Min']];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add('hide'),2600)}
+
+/* contoh buku bawaan: buku kepemimpinan fiktif */
+const DEMO={id:'demo',title:'The Quiet Lead',subtitle:'Leading teams without losing yourself',author:'Maya Hartono',demo:true,coverColor:'#152B25',
+ desc:'Buku contoh fiktif tentang kepemimpinan yang tenang: memberi ruang sebelum mengisinya, mendengar dengan disiplin, mengambil keputusan tanpa drama, dan menumbuhkan pemimpin lain. Dipakai untuk mencoba semua fitur chaptr.',
+ pages:[
+ 'Chapter 1\nThe Myth of the Loud Leader\n\nMost of us learned what leadership looks like from the people who spoke first in meetings. They had answers ready, they filled silences, and they seemed certain. Over time we began to treat volume as a proxy for vision.\n\nYet when I interviewed 120 team members across eleven companies, a different picture emerged. The managers people trusted most were rarely the loudest in the room. They were the ones who asked the second question.',
+ 'Loud leadership has a hidden cost. When the leader always speaks first, the team learns to wait. Ideas arrive pre-shaped by the leader\'s opinion, and dissent goes quiet. One engineering lead described it plainly: "Once my manager had spoken, the meeting was over, even if it kept going for another forty minutes."\n\nQuiet leadership is not shyness. It is a deliberate choice to create space before filling it.',
+ 'Three habits separate quiet leaders from loud ones. First, they speak last in decisions that belong to the team. Second, they ask questions they do not already know the answer to. Third, they make their thinking visible, so people can challenge the reasoning rather than the person.\n\nNone of these habits require a particular personality. They require practice, and the willingness to tolerate a few seconds of silence.',
+ 'Chapter 2\nListening as a Leadership Skill\n\nListening is often described as a soft skill, but in practice it is a hard discipline. It means holding back your conclusion long enough to hear what the other person actually means, not what you expected them to say.\n\nThe most useful listening tool I have found is the two-question rule: before offering an opinion, ask two follow-up questions.',
+ 'The first question clarifies: "What do you mean by that?" The second question deepens: "What makes this important to you?" Together they move a conversation from positions to reasons.\n\nIn one retail chain, store managers who practiced the two-question rule for six weeks saw employee suggestions double. The suggestions were not better because people became smarter. They were better because people finally said what they had been thinking.',
+ 'Listening also has a visible side. People judge whether they were heard by what happens next. A leader who listens but never acts on what she hears teaches the team that speaking up is a performance.\n\nClose the loop. Tell people what you did with their input, even when the answer is no, and explain why.',
+ 'Chapter 3\nDecisions Without Drama\n\nTeams rarely struggle because a decision was wrong. They struggle because nobody knew who was deciding, how, or by when. Ambiguity, not disagreement, is what turns ordinary choices into drama.\n\nBefore any important decision, name three things out loud: the decision owner, the input you need, and the deadline.',
+ 'Naming the owner does not mean the owner decides alone. It means one person is accountable for making sure the decision happens and for explaining it afterward. Input can be wide while ownership stays narrow.\n\nA useful test is whether a new team member could answer the question "Who decides this?" within ten seconds. If they cannot, the team is paying a hidden tax in meetings and rework.',
+ 'When a decision is made, write it down in two sentences: what was decided and why. Share it with everyone affected within a day. Written decisions travel further than spoken ones, and they protect the team from relitigating the same choice every week.\n\nDisagree and commit only works when people know their disagreement was heard first.',
+ 'Chapter 4\nGrowing Other Leaders\n\nThe final test of a quiet leader is what happens when she is not in the room. If the team stalls without her, she has built dependence, not capability.\n\nGrowing other leaders starts with delegating outcomes, not tasks. A task says "prepare these slides." An outcome says "help the client feel confident about the rollout."',
+ 'Outcome delegation feels slower at first. People make choices you would not have made, and some of those choices will be mistakes. Treat early mistakes as tuition rather than failure, and review them together without blame.\n\nA simple ritual helps: after each delegated project, ask what the person would do differently next time, and what support they needed but did not ask for.',
+ 'Leadership, in the end, is less about being heard and more about making others heard. The quiet leader measures success by the number of people who no longer need permission to lead.\n\nStart small. This week, speak last in one meeting, ask two questions before giving one answer, and delegate one outcome instead of a task.'],
+ chapters:[{title:'The Myth of the Loud Leader',start:0},{title:'Listening as a Leadership Skill',start:3},{title:'Decisions Without Drama',start:6},{title:'Growing Other Leaders',start:9}]};
+const mk=(id,teks,hal,kutipan,kutipan_id)=>({id,teks,halaman:hal,hal,kutipan,kutipan_id,loc:{st:'ok',page:hal},cek:{status:'didukung',alasan:''},level:'ok'});
+function demoOutputs(){
+ const at=Date.now()-36e5,meta={checked:true,konflik:[],at};
+ const sum={v:2,varian:'singkat',meta,
+  ide:[mk('ide1','Pemimpin yang paling dipercaya bukan yang paling lantang, melainkan yang sengaja memberi ruang sebelum mengisinya.',2,'Quiet leadership is not shyness. It is a deliberate choice to create space before filling it.','Kepemimpinan yang tenang bukan rasa malu, melainkan pilihan sadar untuk memberi ruang sebelum mengisinya.')],
+  ringkasan:[mk('r1','Banyak orang menyamakan suara lantang dengan visi. Wawancara dengan 120 anggota tim justru menunjukkan manajer yang paling dipercaya jarang menjadi yang paling keras bersuara.',1,'The managers people trusted most were rarely the loudest in the room.','Manajer yang paling dipercaya jarang menjadi yang paling lantang di ruangan.')],
+  poin:[mk('p1','Pemimpin yang selalu bicara duluan membuat tim terbiasa menunggu.',2,'When the leader always speaks first, the team learns to wait.','Ketika pemimpin selalu bicara lebih dulu, tim belajar untuk menunggu.'),
+   mk('p2','Untuk keputusan yang menjadi milik tim, pemimpin tenang bicara paling akhir.',3,'First, they speak last in decisions that belong to the team.','Pertama, mereka bicara paling akhir dalam keputusan yang menjadi milik tim.'),
+   mk('p3','Menunjukkan cara berpikir membuat orang bisa menantang alasannya, bukan orangnya.',3,'they make their thinking visible, so people can challenge the reasoning rather than the person.','mereka menunjukkan cara berpikirnya, sehingga orang bisa menantang alasannya, bukan orangnya.')],
+  istilah:[{istilah:'Quiet leadership',arti:'Pilihan sadar untuk memberi ruang bagi tim sebelum pemimpin mengisinya dengan pendapat.',halaman:2},{istilah:'Biaya tersembunyi kepemimpinan lantang',arti:'Ide tim sudah terbentuk oleh opini pemimpin, dan perbedaan pendapat menghilang.',halaman:2}],
+  refleksi:['Di rapat terakhirmu, siapa yang bicara pertama, dan bagaimana itu memengaruhi diskusi?','Pertanyaan apa yang bisa kamu ajukan minggu ini, yang jawabannya benar-benar belum kamu ketahui?'],
+  penerapan:['Di rapat tim berikutnya, sampaikan pendapatmu paling akhir untuk keputusan yang menjadi milik tim.','Tuliskan alasan di balik satu keputusanmu minggu ini agar tim bisa mengkritisi logikanya.']};
+ const Q=(i,pertanyaan,opsi,benar,penjelasan,hal,kut)=>({pertanyaan,opsi,benar,penjelasan,halaman:hal,kutipan:kut,klaim:mk('q'+i,pertanyaan+' Jawaban: '+opsi[benar],hal,kut)});
+ const quiz={v:2,meta,soal:[
+  Q(1,'Menurut bab ini, manajer seperti apa yang paling dipercaya tim?',['Yang paling cepat memberi jawaban','Yang jarang menjadi paling lantang di ruangan','Yang paling sering memimpin rapat','Yang paling lama menjabat'],1,'Dari 120 anggota tim yang diwawancarai, manajer yang paling dipercaya jarang yang paling lantang.',1,'The managers people trusted most were rarely the loudest in the room.'),
+  Q(2,'Apa dampak ketika pemimpin selalu bicara lebih dulu?',['Tim belajar untuk menunggu','Keputusan jadi lebih cepat dan tepat','Tim makin berani berbeda pendapat','Rapat jadi lebih singkat'],0,'Ide tim sudah terbentuk oleh opini pemimpin, sehingga perbedaan pendapat menghilang.',2,'When the leader always speaks first, the team learns to wait.'),
+  Q(3,'Kepemimpinan yang tenang paling tepat dijelaskan sebagai…',['Sifat pemalu yang diterima tim','Pilihan sadar memberi ruang sebelum mengisinya','Menghindari keputusan sulit','Membiarkan tim memutuskan semuanya'],1,'Buku menegaskan bahwa ini bukan soal rasa malu, melainkan pilihan yang disengaja.',2,'It is a deliberate choice to create space before filling it.'),
+  Q(4,'Mengapa pemimpin perlu menunjukkan cara berpikirnya?',['Agar terlihat lebih pintar','Agar orang bisa menantang alasannya, bukan orangnya','Agar rapat terdokumentasi','Agar tidak perlu bertanya'],1,'Cara berpikir yang terlihat membuat kritik diarahkan ke logika, bukan ke pribadi.',3,'so people can challenge the reasoning rather than the person.')]};
+ const sg=(i,host,teks,hal,kut)=>hal?{...mk('s'+i,teks,hal,kut),host}:{id:'s'+i,host,teks,halaman:0,kutipan:''};
+ const pod={v:2,judul:'Kenapa pemimpin terbaik sering bicara paling akhir',meta,segmen:[
+  sg(1,'A','Halo, selamat datang di chaptr. Saya Rani, dan hari ini kita membahas bab pertama The Quiet Lead: mitos tentang pemimpin yang lantang.'),
+  sg(2,'B','Saya Dimas. Jujur, selama ini saya kira pemimpin yang baik itu yang paling cepat punya jawaban.'),
+  sg(3,'A','Itu yang dibantah bab ini. Dari wawancara dengan 120 anggota tim, manajer yang paling dipercaya justru jarang yang paling lantang di ruangan.',1,'The managers people trusted most were rarely the loudest in the room.'),
+  sg(4,'B','Menarik. Lalu apa masalahnya kalau pemimpin bicara duluan?'),
+  sg(5,'A','Ide-ide tim jadi sudah terbentuk oleh opini pemimpin, dan perbedaan pendapat diam.',2,'Ideas arrive pre-shaped by the leader\'s opinion, and dissent goes quiet.'),
+  sg(6,'B','Tapi bukankah itu sama saja dengan pemimpin yang pemalu?'),
+  sg(7,'A','Bukan. Buku ini menyebutnya pilihan sadar untuk memberi ruang sebelum mengisinya.',2,'It is a deliberate choice to create space before filling it.'),
+  sg(8,'B','Kalau mau mulai praktik minggu ini, dari mana?'),
+  sg(9,'A','Ada tiga kebiasaan. Yang pertama: bicara paling akhir untuk keputusan yang menjadi milik tim.',3,'First, they speak last in decisions that belong to the team.'),
+  sg(10,'B','Satu hal untuk diingat: tahan beberapa detik keheningan sebelum mengisinya. Sampai jumpa di bab berikutnya.')]};
+ return {demo_0_sum_singkat:sum,demo_0_quiz:quiz,demo_0_pod:pod};
+}
+function seedDemo(){const o=demoOutputs(),at=Date.now()-36e5;for(const k in o)if(!S.outputs[k])S.outputs[k]={id:k,data:o[k],at,demo:true}}
+
+/* penyimpanan: db Claude bila ada, selain itu localStorage */
+let db=null,assets=null,sample=null,tts=null,downloads=null;
+const store={
+ async list(col){
+  if(db){const s=await db.collection(col).get();return s.docs.map(d=>({id:d.id,...d.data()}))}
+  return LS.get('bcs_'+col,[]);
+ },
+ async put(col,id,obj){
+  obj={...obj,id};
+  if(db){await db.doc(col+'/'+id).set(obj);return}
+  const a=LS.get('bcs_'+col,[]).filter(x=>x.id!==id);a.push(obj);LS.set('bcs_'+col,a);
+ },
+ async del(col,id){
+  if(db){await db.doc(col+'/'+id).delete();return}
+  LS.set('bcs_'+col,LS.get('bcs_'+col,[]).filter(x=>x.id!==id));
+ }
+};
+const memFiles={};
+
+const S={books:[],progress:{},marks:[],rems:[],outputs:{},anns:[],ink:{},stats:{},attempts:[],set:{goal:20,weekDays:5},view:null,cur:null,pages:null,pdf:null,ch:0,tab:'sum',page:0,mode:'text'};
+
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))])}
+
+async function loadAll(){
+ try{
+  const [b,p,m,r,o,an,ik,st,at,se]=await withTimeout(Promise.all(['books','progress','bookmarks','reminders','outputs','annots','ink','stats','attempts','settings'].map(c=>store.list(c))),10000);
+  S.attempts=at;const me=se.find(x=>x.id==='me');if(me)S.set={...S.set,...me};
+  S.anns=an;S.ink={};ik.forEach(x=>S.ink[x.id]=x);S.stats={};st.forEach(x=>S.stats[x.id]=x);
+  S.books=b;S.marks=m;S.rems=r;S.progress={};p.forEach(x=>S.progress[x.id]=x);S.outputs={};o.forEach(x=>S.outputs[x.id]=x);
+ }catch(e){
+  if(db){db=null;toast('Penyimpanan online tidak menjawab, memakai penyimpanan di perangkat ini');return loadAll()}
+ }
+ seedDemo();$('#syncNote').textContent='Tersimpan di perangkat ini';refresh();checkDue();
+}
+
+/* ---------- UNGGAH & PECAH BAB ---------- */
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+let pdfReady;
+function pdfjs(){
+ if(!pdfReady){const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  pdfReady=loadScript(base+'pdf.worker.min.js').then(()=>loadScript(base+'pdf.min.js')).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';return window.pdfjsLib})}
+ return pdfReady;
+}
+function prog(t,p){$('#prog').classList.remove('hide');$('#progTxt').textContent=t;$('#progBar').style.width=(p*100)+'%'}
+
+const HEAD=/^\s*(bab|chapter|bagian|part)\s+([0-9]{1,3}|[ivxlcdm]{1,6})\b/i;
+function detectByText(pages){
+ const out=[];
+ pages.forEach((t,i)=>{
+  const lines=t.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,5);
+  for(let j=0;j<lines.length;j++){if(HEAD.test(lines[j])&&lines[j].length<80){
+   let title=lines[j];if(title.replace(HEAD,'').trim().length<3&&lines[j+1]&&lines[j+1].length<70)title+=' · '+lines[j+1];
+   out.push({title,start:i});break}}
+ });
+ return out;
+}
+function finishChapters(ch,n){
+ ch=ch.filter((c,i,a)=>c.start>=0&&c.start<n&&(i===0||c.start>a[i-1].start)).sort((a,b)=>a.start-b.start);
+ if(ch.length<2){ch=[];const step=n>60?15:n>20?10:5;for(let i=0;i<n;i+=step)ch.push({title:'Bagian '+(ch.length+1),start:i})}
+ if(ch[0].start>0)ch.unshift({title:'Pembuka',start:0});
+ return ch;
+}
+
+async function ingest(file){
+ try{
+  const isPdf=/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name),isEpub=/epub/i.test(file.type)||/\.epub$/i.test(file.name);
+  let pages=[],chapters=[],pdfDoc=null,meta={};
+  if(isPdf){
+   prog('Menyiapkan pembaca PDF…',.03);
+   const lib=await pdfjs();
+   const buf=await file.arrayBuffer();
+   pdfDoc=await lib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise;
+   for(let i=1;i<=pdfDoc.numPages;i++){
+    const tc=await (await pdfDoc.getPage(i)).getTextContent();
+    pages.push(tc.items.map(it=>it.str+(it.hasEOL?'\n':'')).join('').replace(/[ \t]+/g,' ').trim());
+    if(i%5===0||i===pdfDoc.numPages)prog(`Membaca halaman ${i} dari ${pdfDoc.numPages}`,.05+.7*i/pdfDoc.numPages);
+   }
+   if(pages.join('').trim().length<200){prog('PDF ini sepertinya hasil scan (tanpa teks). OCR belum didukung di prototype.',1);return}
+   prog('Mencari bab dari daftar isi…',.8);
+   try{const ol=await pdfDoc.getOutline();
+    if(ol)for(const it of ol){let d=it.dest;if(typeof d==='string')d=await pdfDoc.getDestination(d);
+     if(Array.isArray(d)&&d[0]){try{chapters.push({title:it.title.trim(),start:await pdfDoc.getPageIndex(d[0])})}catch(e){}}}}catch(e){}
+   if(chapters.length<2)chapters=detectByText(pages);
+  }else if(isEpub){
+   const r=await epubParse(file);pages=r.pages;chapters=r.chapters;meta=r.meta;
+   if(!pages.length){prog('EPUB ini tidak berisi teks yang bisa dibaca.',1);return}
+  }else{
+   const txt=(await file.text()).replace(/\r/g,'');
+   const words=txt.split(/(\n\s*\n)/);let cur='';
+   for(const w of words){cur+=w;if(cur.split(/\s+/).length>330){pages.push(cur.trim());cur=''}}
+   if(cur.trim())pages.push(cur.trim());
+   chapters=detectByText(pages);
+  }
+  chapters=finishChapters(chapters,pages.length);
+  const id=uid();const title=meta.title||file.name.replace(/\.(pdf|txt|epub)$/i,'').replace(/[_-]+/g,' ');
+  const book={id,title,author:meta.author||'',desc:'',chapters,pageCount:pages.length,hasPdf:isPdf,createdAt:Date.now()};
+  prog('Menyimpan…',.9);
+  await saveCover(book,isPdf?await pdfCover(pdfDoc):meta.cover);
+  if(assets){
+   try{const tj=await assets.upload(new Blob([JSON.stringify(pages)],{type:'application/json'}));book.textAsset=tj.id;
+    if(isPdf){const pa=await assets.upload(new Blob([file],{type:'application/pdf'}));book.pdfAsset=pa.id}}catch(e){toast('Gagal menyimpan file buku')}
+  }
+  if(!book.textAsset)LS.set('bcs_text_'+id,pages);
+  memFiles[id]={pages,pdf:pdfDoc};
+  await store.put('books',id,book);S.books.push(book);
+  prog('Selesai. '+chapters.length+' bab ditemukan.',1);setTimeout(()=>$('#prog').classList.add('hide'),2500);
+  await openBook(id);editBook();toast('Periksa susunan bab, lalu simpan')
+ }catch(e){console.log(e);prog('Gagal membaca file. Coba PDF, EPUB, atau .txt lain.',1)}
+}
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)ingest(f);e.target.value=''});
+const drop=$('#drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)ingest(f)});
+
+/* ---------- BUKA BUKU ---------- */
+function getBook(id){return id==='demo'?DEMO:S.books.find(b=>b.id===id)}
+async function loadPages(b){
+ if(b.demo)return b.pages;
+ if(memFiles[b.id]?.pages)return memFiles[b.id].pages;
+ let pages=null;
+ if(b.textAsset){try{pages=await (await window.__assetFetch(b.textAsset)).json()}catch(e){}}
+ if(!pages)pages=LS.get('bcs_text_'+b.id,null);
+ memFiles[b.id]={...(memFiles[b.id]||{}),pages};return pages;
+}
+async function loadPdf(b){
+ if(memFiles[b.id]?.pdf)return memFiles[b.id].pdf;
+ if(!b.pdfAsset)return null;
+ try{const lib=await pdfjs();const buf=await (await window.__assetFetch(b.pdfAsset)).arrayBuffer();
+  const d=await lib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;memFiles[b.id].pdf=d;return d}catch(e){return null}
+}
+function chEnd(b,i){return i+1<b.chapters.length?b.chapters[i+1].start-1:(b.pageCount||b.pages.length)-1}
+function chOfPage(b,p){let k=0;b.chapters.forEach((c,i)=>{if(c.start<=p)k=i});return k}
+
+/* ---------- TAMPILAN APP ---------- */
+const CC=['#152B25','#2c3a48','#4a3328','#3a2c3e','#24413a','#5a4a2a'];
+const pagesOf=b=>b.pageCount||(b.pages||[]).length;
+function coverHTML(b){
+ const h=[...b.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const c=b.coverColor||CC[h%CC.length];
+ let img=b.coverAsset?window.__assetURL(b.coverAsset,()=>{clearTimeout(window.__cvT);window.__cvT=setTimeout(refresh,300)}):LS.get('bcs_cover_'+b.id,null);if(img&&!/^(data:image\/|blob:)/.test(img))img=null;
+ const parts=(b.title||'').split(/:\s*/),t=parts[0],sub=b.subtitle||parts[1]||'';
+ return `<div class="cover" style="--c:${esc(c)}">${img?`<img src="${esc(img)}" alt="Sampul ${esc(b.title)}">`:`<span class="ct">${esc(t)}</span>${sub?`<span class="cs">${esc(sub)}</span>`:''}<span class="cr"></span><span class="ca">${esc(b.author||'')}</span>`}</div>`;
+}
+function allBooks(){return [...S.books,DEMO]}
+function bookPct(b){const n=pagesOf(b),p=S.progress[b.id];return p&&n?Math.round((p.page+1)/n*100):0}
+function visited(id){const s=new Set();Object.values(S.stats[id]?.days||{}).forEach(d=>(d.pages||[]).forEach(p=>s.add(p)));return s}
+function chStat(b,i){const v=visited(b.id),s=b.chapters[i].start,e=chEnd(b,i);let n=0;for(let p=s;p<=e;p++)if(v.has(p))n++;const f=n/Math.max(1,e-s+1);return {f,st:f>=.9?'done':f>0?'part':'none'}}
+function isDone(b){const n=pagesOf(b);return n>0&&visited(b.id).size>=n*.9}
+function lastAt(b){return S.progress[b.id]?.at||0}
+function contBook(){const all=allBooks();return all.filter(b=>S.progress[b.id]).sort((a,c)=>lastAt(c)-lastAt(a))[0]||all[0]}
+const sumKey=(b,i,v)=>S.outputs[b.id+'_'+i+'_sum_'+v]||(S.outputs[b.id+'_'+i+'_sum']?.data?.varian===v?S.outputs[b.id+'_'+i+'_sum']:null);
+const hasSum=(b,i)=>!!(sumKey(b,i,'singkat')||sumKey(b,i,'mendalam'));
+const outOf=(b,i,k)=>S.outputs[b.id+'_'+i+'_'+k];
+function bestQuiz(id,i){const a=S.attempts.filter(x=>x.bookId===id&&x.ch===i);return a.length?Math.max(...a.map(x=>Math.round(x.score/x.total*100))):null}
+function dayMin(k){let s=0;Object.values(S.stats).forEach(st=>s+=st.days?.[k]?.sec||0);return Math.round(s/60)}
+function totalMin(){let s=0;Object.values(S.stats).forEach(st=>Object.values(st.days||{}).forEach(d=>s+=d.sec||0));return Math.round(s/60)}
+const kOf=d=>d.toLocaleDateString('sv');
+const SAMPLE_WEEK=[24,32,0,18,41,27,12];
+function recentPods(){return Object.values(S.outputs).filter(o=>/_\d+_pod$/.test(o.id)&&o.data?.segmen).map(o=>{const m=o.id.match(/^(.*)_(\d+)_pod$/);return {o,b:getBook(m[1]),ch:+m[2]}}).filter(x=>x.b&&x.b.chapters[x.ch]).sort((a,c)=>(c.o.at||0)-(a.o.at||0))}
+const podWords=d=>d.segmen.reduce((n,s)=>n+String(s.teks||'').split(/\s+/).length,0);
+const podMin=d=>Math.max(1,Math.round(podWords(d)/150));
+function podRow(x){return `<div class="pod">${coverHTML(x.b)}<div><b>${esc(x.o.data.judul||'Episode')}</b><div class="small mute">Bab ${x.ch+1} · ${esc(x.b.chapters[x.ch].title)} · ${esc(x.b.title)} · ≈ ${podMin(x.o.data)} menit</div></div><button class="playc" data-podgo="${esc(x.b.id)}|${x.ch}" aria-label="Buka episode">▶</button></div>`}
+
+let CURV='home';
+function show(v){
+ CURV=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
+ const nk={bk:'lib',ch:'lib',edit:'lib'}[v]||v;
+ document.querySelectorAll('#snav [data-nav],#bnav [data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===nk));
+ window.scrollTo(0,0);
+}
+function refresh(){({home:renderHome,lib:renderLib,bk:renderOverview,ch:()=>{renderChHead();setTab(S.tab)},edit:editBook,pods:renderPods,prog:renderProg,rem:remView})[CURV]?.()}
+function renderShelf(){refresh()}
+function renderChapters(){}
+function go(v){if(v==='read'){openBook(contBook().id,true);return}if(v==='rem'){remView();return}show(v);refresh()}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#rd'))return;
+ const n=e.target.closest('[data-nav]');if(n){e.preventDefault();go(n.dataset.nav);return}
+ const o=e.target.closest('[data-open]');if(o){openBook(o.dataset.open);return}
+ const r=e.target.closest('[data-read]');if(r){openBook(r.dataset.read,true);return}
+ const ins=e.target.closest('[data-ins]');if(ins){openBook(ins.dataset.ins).then(()=>openChapter(+ins.dataset.ich,'sum'));return}
+ const pg=e.target.closest('[data-podgo]');if(pg){const [id,ch]=pg.dataset.podgo.split('|');openBook(id).then(()=>openChapter(+ch,'pod'))}
+});
+
+/* BERANDA */
+function renderHome(){
+ const h=new Date().getHours();$('#hGreet').textContent=(h<11?'Selamat pagi':h<15?'Selamat siang':h<19?'Selamat sore':'Selamat malam')+'.';
+ $('#hDate').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+ const b=contBook(),p=S.progress[b.id],pct=bookPct(b),ci=p?chOfPage(b,p.page):0;
+ $('#hCont').innerHTML=`${coverHTML(b)}<div><p class="eyebrow">${p?'Lanjutkan membaca':'Mulai dari sini'}</p><h2>${esc(b.title)}</h2><div class="mute">${esc(b.author||'')}</div>
+  <p class="chap">Bab ${ci+1} · ${esc(b.chapters[ci].title)}</p>
+  <div class="small mute">${p?`Halaman ${p.page+1} dari ${pagesOf(b)} · ${pct}% selesai`:`${b.chapters.length} bab · ${pagesOf(b)} halaman`}</div><div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="row acts" style="margin-top:18px"><button class="pri" data-read="${esc(b.id)}">${p?'Lanjut baca':'Mulai baca'}</button><button data-ins="${esc(b.id)}" data-ich="${ci}">Wawasan bab ini</button></div></div>`;
+ $('#hShelf').innerHTML=allBooks().sort((a,c)=>lastAt(c)-lastAt(a)).slice(0,6).map(x=>`<button class="bk" data-open="${esc(x.id)}">${coverHTML(x)}<span><b>${esc(x.title)}</b><span class="small mute">${bookPct(x)}%</span><div class="bar"><i style="width:${bookPct(x)}%"></i></div></span></button>`).join('');
+ const pods=recentPods().slice(0,3);
+ $('#hPods').innerHTML=pods.length?pods.map(podRow).join(''):'<p class="mute">Belum ada podcast. Buka bab mana pun lalu pilih tab Podcast.</p>';
+ const g=S.set.goal||20,tm=dayMin(today()),C=2*Math.PI*42,f=Math.min(1,tm/g);
+ $('#hGoal').innerHTML=`<div class="goal"><svg viewBox="0 0 100 100" role="img" aria-label="${tm} dari ${g} menit"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Lora,serif" font-size="22" fill="currentColor">${Math.round(f*100)}%</text></svg>
+  <div><h4>Target membaca hari ini</h4><div class="num">${tm}<span class="small mute"> / ${g} menit</span></div><p class="small mute" style="margin:4px 0 8px">${tm>=g?'Target hari ini tercapai.':`${g-tm} menit lagi.`}</p>
+  <select id="goalSel" aria-label="Target menit per hari">${[10,15,20,30,45,60].map(m=>`<option value="${m}" ${m===g?'selected':''}>${m} menit per hari</option>`).join('')}</select></div></div>`;
+ $('#goalSel').onchange=e=>{S.set.goal=+e.target.value;saveSet();renderHome()};
+ const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+ let wk=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return {k:kOf(d),l:['Sen','Sel','Rab','Kam','Jum','Sab','Min'][i],m:dayMin(kOf(d))}});
+ const sampleW=totalMin()===0;if(sampleW)wk=wk.map((x,i)=>({...x,m:SAMPLE_WEEK[i]}));
+ const mx=Math.max(20,...wk.map(x=>x.m)),sum=wk.reduce((a,x)=>a+x.m,0);
+ $('#hWeek').innerHTML=`<h4>Aktivitas minggu ini</h4><div class="num" style="font:500 30px/1 Lora,serif;margin-top:8px">${sum}<span class="small mute"> menit membaca</span></div>
+  <div class="week">${wk.map(x=>`<div><i class="${x.k===today()?'t':''}" style="height:${Math.max(3,x.m/mx*100)}%" title="${x.m} menit"></i><span>${x.l}</span></div>`).join('')}</div>
+  ${sampleW?'<p class="sample">Contoh data. Grafik ini terisi saat kamu mulai membaca.</p>':`<p class="small mute">${wk.filter(x=>x.m>=(S.set.goal||20)).length} dari ${S.set.weekDays||5} hari target tercapai</p>`}`;
+}
+
+/* PUSTAKA */
+function renderLib(){
+ const q=$('#q').value.trim().toLowerCase(),f=$('#fil').value,s=$('#srt').value;
+ let list=allBooks().filter(b=>!q||(b.title+' '+(b.author||'')).toLowerCase().includes(q));
+ list=list.filter(b=>f==='all'||(f==='done'?isDone(b):f==='new'?!S.progress[b.id]:S.progress[b.id]&&!isDone(b)));
+ list.sort(s==='title'?(a,c)=>a.title.localeCompare(c.title):s==='added'?(a,c)=>(c.createdAt||0)-(a.createdAt||0):s==='progress'?(a,c)=>bookPct(c)-bookPct(a):(a,c)=>lastAt(c)-lastAt(a));
+ $('#shelfMsg').textContent=`${list.length} buku · tersimpan di perangkat ini`;
+ $('#grid').innerHTML=list.length?list.map(b=>`<button class="bk" data-open="${esc(b.id)}">${coverHTML(b)}<span><b>${esc(b.title)}</b><span class="meta">${esc(b.author||'')}</span><span class="meta" style="display:block">${b.chapters.length} bab · ${pagesOf(b)} hal.${isDone(b)?' · selesai':S.progress[b.id]?` · ${bookPct(b)}%`:''}</span><div class="bar"><i style="width:${bookPct(b)}%"></i></div></span></button>`).join(''):'<p class="mute">Tidak ada buku yang cocok.</p>';
+}
+['input','change'].forEach(ev=>['#q','#fil','#srt'].forEach(id=>$(id).addEventListener(ev,()=>renderLib())));
+
+/* BUKU */
+async function openBook(id,read){
+ const b=getBook(id);if(!b)return;
+ S.cur=b;S.pages=await loadPages(b);
+ if(!S.pages){show('bk');$('#bkBody').innerHTML='<button class="crumb" data-nav="lib">← Pustaka</button><div class="card">Isi buku ini belum tersedia di perangkat ini. Unggah ulang file bukunya.</div>';return}
+ S.page=S.progress[b.id]?.page||0;S.ch=chOfPage(b,S.page);LS.set('bcs_last',id);
+ show('bk');renderOverview();
+ if(read)openReader(S.page);
+}
+function renderOverview(){
+ const b=S.cur;if(!b||!S.pages)return;const p=S.progress[b.id],pct=bookPct(b),n=b.chapters.length;
+ const stats=b.chapters.map((c,i)=>chStat(b,i)),done=stats.filter(x=>x.st==='done').length;
+ $('#bkBody').innerHTML=`<button class="crumb" data-nav="lib">← Pustaka</button>
+ <div class="ovh">${coverHTML(b)}<div class="info"><p class="eyebrow">${b.demo?'Buku contoh':'Buku'}</p><h1>${esc(b.title)}</h1>${b.subtitle?`<p class="sub">${esc(b.subtitle)}</p>`:''}<div class="mute">${esc(b.author||'Penulis belum diisi')}</div>
+  <p class="desc">${esc(b.desc||'Belum ada deskripsi. Tambahkan lewat Edit detail.')}</p>
+  <div class="facts"><div><b>${n}</b><span>bab</span></div><div><b>${pagesOf(b)}</b><span>halaman</span></div><div><b>${pct}%</b><span>dibaca</span></div><div><b>${done}/${n}</b><span>bab selesai</span></div></div>
+  <div class="row acts"><button class="pri" data-read="${esc(b.id)}">${p?`Lanjut baca · hal. ${p.page+1}`:'Mulai baca'}</button><button id="ovEdit">Edit detail & bab</button></div></div></div>
+ <div class="ovg"><section><div class="sh" style="margin-top:0"><h2>Daftar isi</h2></div>
+  <ol class="toc">${b.chapters.map((c,i)=>{const st=stats[i],bq=bestQuiz(b.id,i),na=S.anns.filter(a=>a.bookId===b.id&&chOfPage(b,a.page)===i).length;
+   return `<li><button class="tr" data-ch="${i}"><span class="st ${st.st}" style="--p:${Math.round(st.f*100)}%" title="${st.st==='done'?'Selesai':st.st==='part'?'Sedang dibaca':'Belum dibaca'}">${st.st==='done'?'✓':''}</span>
+   <span><span class="small mute">Bab ${i+1}</span><b>${esc(c.title)}</b><span class="ind"><span class="tg ${hasSum(b,i)?'on':''}">Wawasan</span><span class="tg ${outOf(b,i,'quiz')?'on':''}">Kuis${bq!=null?' · '+bq+'%':''}</span><span class="tg ${outOf(b,i,'pod')?'on':''}">Podcast</span>${na?`<span class="tg on">${na} sorotan</span>`:''}</span></span>
+   <span class="pg">hal. ${c.start+1}–${chEnd(b,i)+1}</span></button></li>`}).join('')}</ol></section>
+  <aside><div id="act" class="card"></div></aside></div>`;
+ drawAct();
+ $('#bkBody .toc').onclick=e=>{const t=e.target.closest('[data-ch]');if(t)openChapter(+t.dataset.ch,'sum')};
+ $('#ovEdit').onclick=editBook;
+}
+
+/* BAB */
+function openChapter(i,tab){S.ch=i;show('ch');renderChHead();setTab(tab||S.tab)}
+function renderChHead(){
+ const b=S.cur,c=b.chapters[S.ch],n=b.chapters.length;
+ $('#chBack').textContent='← '+b.title;$('#chBack').onclick=()=>{show('bk');renderOverview()};
+ $('#chHead').innerHTML=`<p class="eyebrow">Bab ${S.ch+1} dari ${n} · hal. ${c.start+1}–${chEnd(b,S.ch)+1}</p><div class="chh"><h1>${esc(c.title)}</h1>
+ <div class="row"><button class="pri" id="chRead">Baca bab</button>${sample?'<button id="trCh">Terjemahkan bab</button>':''}<button id="chPrev" aria-label="Bab sebelumnya" ${S.ch?'':'disabled'}>‹</button><button id="chNext" aria-label="Bab berikutnya" ${S.ch<n-1?'':'disabled'}>›</button></div></div>`;
+ $('#chRead').onclick=()=>{const p=S.progress[b.id]?.page;openReader(p!=null&&chOfPage(b,p)===S.ch?p:c.start)};
+ $('#chPrev').onclick=()=>openChapter(S.ch-1);$('#chNext').onclick=()=>openChapter(S.ch+1);
+ const tb=$('#trCh');if(tb)tb.onclick=async()=>{
+  tb.disabled=true;const s=c.start,e=chEnd(b,S.ch);let fail=0;
+  for(let p=s;p<=e;p++){tb.textContent=`Menerjemahkan hal. ${p+1}/${e+1}…`;try{await translatePage(p)}catch(x){fail++;if(x?.code==='rate_limited'||x?.code==='not_granted')break}}
+  tb.textContent=fail?`${fail} halaman gagal, coba lagi`:'Bab sudah diterjemahkan';tb.disabled=false;
+  if(!fail){LS.set('bcs_tr_'+b.id,true);toast('Tekan "Baca bab" untuk membaca terjemahannya')}
+ };
+}
+const TABS=[['sum','Wawasan'],['quiz','Uji pemahaman'],['pod','Podcast'],['qa','Tanya Chaptr'],['cat','Catatan']];
+function setTab(t){
+ if(!TABS.some(x=>x[0]===t))t='sum';
+ if(S.tab==='pod'&&t!=='pod')stopPod();
+ S.tab=t;$('#pane').onclick=null;
+ $('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${k===t}">${l}</button>`).join('');
+ ({sum:paneSum,quiz:paneQuiz,qa:paneQA,pod:panePod,cat:paneNotes})[t]();
+}
+$('#tabs').addEventListener('click',e=>{const k=e.target.dataset?.tab;if(k)setTab(k)});
+
+/* EDIT BUKU */
+function editBook(){
+ const b=S.cur;show('edit');$('#edBack').onclick=()=>{show('bk');renderOverview()};
+ $('#editPane').innerHTML=`<h1 style="font-size:34px;margin-bottom:20px">Edit detail & bab</h1>${b.demo?'<p class="mute">Buku contoh tidak bisa diubah.</p>':''}
+ <div class="card" style="max-width:820px"><div class="fld"><span>Judul</span><input id="edT" value="${esc(b.title)}"></div><div class="fld"><span>Subjudul</span><input id="edS" value="${esc(b.subtitle||'')}"></div>
+ <div class="fld"><span>Penulis</span><input id="edA" value="${esc(b.author||'')}"></div><div class="fld"><span>Deskripsi</span><textarea id="edD" rows="4">${esc(b.desc||'')}</textarea></div>
+ <div class="row"><button class="pri" id="edSave" ${b.demo?'disabled':''}>Simpan detail</button>${b.demo?'':'<button id="edDel">Hapus buku</button>'}</div></div><div id="edCh" style="max-width:820px;margin-top:28px"></div>`;
+ $('#edSave').onclick=async()=>{Object.assign(b,{title:$('#edT').value.trim()||b.title,subtitle:$('#edS').value.trim(),author:$('#edA').value.trim(),desc:$('#edD').value.trim()});await store.put('books',b.id,b).catch(()=>{});toast('Detail buku disimpan')};
+ const del=$('#edDel');if(del)del.onclick=async()=>{if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='Yakin hapus buku ini?';return}await store.del('books',b.id).catch(()=>{});S.books=S.books.filter(x=>x.id!==b.id);toast('Buku dihapus');go('lib')};
+ paneEdit();
+}
+
+/* PODCAST (semua) */
+function renderPods(){
+ const all=recentPods();
+ $('#podsList').innerHTML=all.length?allBooks().map(b=>{const it=all.filter(x=>x.b===b);return it.length?`<div class="sh"><h2>${esc(b.title)}</h2><span class="small mute">${it.length} episode</span></div>${it.sort((a,c)=>a.ch-c.ch).map(podRow).join('')}`:''}).join('')
+ :'<div class="card"><p class="big">Belum ada episode.</p><p class="mute">Buka sebuah buku, pilih bab, lalu buka tab Podcast untuk membuat episode.</p><button class="pri" data-nav="lib">Ke pustaka</button></div>';
+}
+
+/* PROGRES */
+function renderProg(){
+ const books=allBooks(),tm=totalMin(),pg=books.reduce((a,b)=>a+visited(b.id).size,0),fin=books.filter(isDone).length;
+ const last={};S.attempts.slice().sort((a,c)=>a.at-c.at).forEach(a=>last[a.bookId+'_'+a.ch]=a);
+ const lv=Object.values(last),avg=lv.length?Math.round(lv.reduce((s,a)=>s+a.score/a.total,0)/lv.length*100):null;
+ const days=[...Array(30)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return {k:kOf(d),m:dayMin(kOf(d))}});
+ const smp=tm===0;const dd=smp?days.map((x,i)=>({...x,m:[12,0,25,30,18,0,0,22,35,28,15,40,0,20,26,31,0,18,44,25,12,0,30,22,38,27,0,24,32,18][i]})):days;
+ const mx=Math.max(20,...dd.map(x=>x.m));
+ let streak=0;const d=new Date();if(dayMin(kOf(d))<1)d.setDate(d.getDate()-1);while(dayMin(kOf(d))>=1){streak++;d.setDate(d.getDate()-1)}
+ const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));let met=0;for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);if(dayMin(kOf(x))>=(S.set.goal||20))met++}
+ const mbooks=books.filter(b=>S.progress[b.id]||S.attempts.some(a=>a.bookId===b.id));
+ $('#progBody').innerHTML=`<div class="kpi"><div><b>${fin}</b><span>buku selesai</span></div><div><b>${tm>=60?Math.floor(tm/60)+'j '+tm%60+'m':tm+' mnt'}</b><span>waktu membaca</span></div><div><b>${pg}</b><span>halaman dibaca</span></div><div><b>${avg==null?'–':avg+'%'}</b><span>rata-rata skor kuis</span></div></div>
+ <div class="pg2"><section class="card"><h4>Aktivitas 30 hari terakhir</h4><p class="small mute" style="margin:4px 0 0">${streak} hari berturut-turut membaca</p>
+  <div class="days30">${dd.map((x,i)=>`<i class="${i===29?'t':''}" style="height:${Math.max(2,x.m/mx*100)}%" title="${x.k}: ${x.m} menit"></i>`).join('')}</div>
+  <div class="row small mute" style="justify-content:space-between"><span>30 hari lalu</span><span>Hari ini</span></div>${smp?'<p class="sample">Contoh data. Grafik terisi saat kamu mulai membaca.</p>':''}</section>
+  <section class="card"><h4>Target pribadi</h4>
+   <div class="fld"><span>Menit membaca per hari</span><select id="pgGoal">${[10,15,20,30,45,60].map(m=>`<option value="${m}" ${m===(S.set.goal||20)?'selected':''}>${m} menit</option>`).join('')}</select></div>
+   <div class="fld"><span>Hari membaca per minggu</span><select id="pgDays">${[3,4,5,6,7].map(m=>`<option value="${m}" ${m===(S.set.weekDays||5)?'selected':''}>${m} hari</option>`).join('')}</select></div>
+   <p style="margin:6px 0 14px"><b style="font:500 26px Lora,serif">${met}/${S.set.weekDays||5}</b> <span class="small mute">hari target tercapai minggu ini</span></p>
+   <button data-nav="rem">Atur pengingat membaca →</button></section></div>
+ <section class="card" style="margin-top:24px"><h4>Penguasaan bab</h4><p class="small mute" style="margin:4px 0 8px">Skor kuis terbaik per bab</p>
+  ${mbooks.length?mbooks.map(b=>`<div class="mrow"><b>${esc(b.title)}</b><div class="msegs">${b.chapters.map((c,i)=>{const q=bestQuiz(b.id,i);return `<i class="${q==null?'':q>=80?'m3':q>=60?'m2':'m1'}" title="Bab ${i+1}: ${q==null?'belum dikuis':q+'%'}"></i>`}).join('')}</div></div>`).join(''):'<p class="mute">Mulai membaca atau kerjakan kuis bab untuk melihat penguasaanmu.</p>'}
+  <div class="lg"><span><i style="background:var(--line)"></i>Belum dikuis</span><span><i style="background:color-mix(in srgb,var(--gold) 55%,transparent)"></i>&lt;60%</span><span><i style="background:var(--sage)"></i>60–79%</span><span><i style="background:var(--pri)"></i>≥80%</span></div></section>
+ <section class="card" style="margin-top:24px"><h4>Riwayat kuis</h4>${S.attempts.length?`<ul class="hist">${S.attempts.slice().sort((a,c)=>c.at-a.at).slice(0,8).map(a=>{const b=getBook(a.bookId);return `<li><span>${esc(b?b.title:'Buku terhapus')} · Bab ${a.ch+1}<br><span class="small mute">${new Date(a.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</span></span><b>${a.score}/${a.total}</b></li>`}).join('')}</ul>`:'<p class="mute">Belum ada kuis yang dikerjakan.</p>'}</section>`;
+ $('#pgGoal').onchange=e=>{S.set.goal=+e.target.value;saveSet();renderProg()};$('#pgDays').onchange=e=>{S.set.weekDays=+e.target.value;saveSet();renderProg()};
+}
+function saveSet(){store.put('settings','me',S.set).catch(()=>{})}
+
+function chText(i,max=60000){const b=S.cur;return S.pages.slice(b.chapters[i].start,chEnd(b,i)+1).join('\n\n').slice(0,max)}
+function chHead(){return '';const b=S.cur,c=b.chapters[S.ch];return `<h3>${esc(c.title)}</h3><p class="mute small">Halaman ${c.start+1}–${chEnd(b,S.ch)+1} · sekitar ${chText(S.ch).split(/\s+/).length} kata</p>`}
+const needAI=()=>sample?'<p class="small mute">Hasil selalu dalam Bahasa Indonesia, walaupun bukunya berbahasa Inggris.</p>':'<div class="card">Fitur AI belum aktif. Periksa ANTHROPIC_API_KEY di Vercel. Membaca, penanda, dan pengingat tetap berfungsi.</div>';
+
+/* ---------- ALAT AI + VERIFIKASI SUMBER ---------- */
+const outKey=k=>S.cur.id+'_'+S.ch+'_'+k;
+async function saveOut(k,data){const id=outKey(k);const o={data,at:Date.now()};S.outputs[id]={id,...o};try{await store.put('outputs',id,o)}catch(e){}}
+function busy(el,t){el.innerHTML=`<div class="card"><p class="mute" id="busyTxt">${esc(t)}</p><div class="bar" style="background:var(--soft)"><i style="width:60%;animation:pulse 1.2s infinite alternate"></i></div></div>`}
+const step=t=>{const e=$('#busyTxt');if(e)e.textContent=t};
+function aiErr(el,e){el.innerHTML=`<div class="card">Belum berhasil: ${esc(e?.code==='rate_limited'?'batas pemakaian tercapai, coba lagi sebentar lagi':e?.code==='not_granted'?'izin memakai Claude belum diberikan':'jawaban tidak terbaca')}. <button data-retry>Coba lagi</button></div>`}
+
+function chRange(i){return [S.cur.chapters[i].start,chEnd(S.cur,i)]}
+/* teks bab dengan penanda halaman, agar Claude bisa merujuk halaman */
+function chTextP(i,max=60000){const [s,e]=chRange(i);let out='';for(let p=s;p<=e;p++){const blk=`[[HAL ${p+1}]]\n${S.pages[p]||''}\n\n`;if(out.length+blk.length>max)break;out+=blk}return out}
+const SRC_RULES=`ATURAN SUMBER (wajib):
+- Teks bab diberi penanda [[HAL n]] di awal tiap halaman. Setiap klaim menyebut "halaman" (angka) tempat buktinya berada.
+- "kutipan" = potongan teks yang DISALIN PERSIS dari teks sumber, 8-30 kata, dalam bahasa aslinya, tanpa mengubah, menyingkat, atau menerjemahkan satu kata pun, dan tanpa penanda [[HAL]].
+- Jika teks sumber bukan Bahasa Indonesia, isi "kutipan_id" dengan terjemahan kutipan; jika sudah Indonesia, kosongkan.
+- Jangan menulis klaim yang tidak bisa didukung kutipan dari teks. Lebih baik sedikit poin yang benar daripada banyak poin yang meragukan.`;
+const CLAIM='{"teks":"","halaman":0,"kutipan":"","kutipan_id":""}';
+
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/-\s*\n\s*/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+/* cocokkan kutipan dengan teks asli: persis, pindah halaman, mirip, atau tidak ditemukan */
+function locate(q,hint){
+ const [s,e]=chRange(S.ch);const nq=norm(q);
+ if(!nq)return {st:'none',page:hint};
+ const words=nq.split(' ');if(words.length<5)return {st:'short',page:hint};
+ const h=(+hint||0)-1,order=[];if(h>=0&&h<S.pages.length)order.push(h);
+ for(let p=Math.max(0,s-1);p<=Math.min(S.pages.length-1,e+1);p++)if(p!==h)order.push(p);
+ for(const p of order){if(norm(S.pages[p]).includes(nq))return {st:p===h?'ok':'moved',page:p+1}}
+ for(const p of order){if(norm((S.pages[p]||'')+' '+(S.pages[p+1]||'').slice(0,800)).includes(nq))return {st:p===h||p+1===h?'ok':'moved',page:p+1,span:true}}
+ let best=0,bp=null;const n=words.length,need={};words.forEach(w=>need[w]=(need[w]||0)+1);
+ for(const p of order){const toks=norm(S.pages[p]).split(' ');if(toks.length<n)continue;const win={};let hit=0;
+  const add=(w,d)=>{const c=need[w];if(!c)return;const b0=Math.min(win[w]||0,c);win[w]=(win[w]||0)+d;hit+=Math.min(win[w],c)-b0};
+  for(let i=0;i<toks.length;i++){add(toks[i],1);if(i>=n)add(toks[i-n],-1);if(i>=n-1&&hit/n>best){best=hit/n;bp=p}}}
+ if(best>=.8)return {st:'near',page:bp+1,score:best};
+ return {st:'missing',page:hint,score:best};
+}
+function level(c){
+ const st=c.loc?.st,v=c.cek?.status;
+ if(st==='missing'||st==='none'||v==='tidak_didukung'||v==='bertentangan')return 'bad';
+ if(st==='near'||st==='short'||v==='sebagian'||!c.cek)return 'warn';
+ return 'ok';
+}
+/* 1) cek kutipan di perangkat, 2) Claude memeriksa fakta & konsistensi antar klaim */
+async function verify(claims){
+ step('Mencocokkan kutipan dengan teks asli…');
+ claims.forEach(c=>{const hp=Array.isArray(c.halaman)?c.halaman[0]:c.halaman;c.loc=locate(c.kutipan,+hp||null);c.hal=c.loc.page||(+hp||null)});
+ step('Memeriksa fakta dan konsistensi…');
+ let rep=null;
+ if(sample&&claims.length){
+  const pages=[...new Set(claims.map(c=>c.hal).filter(Boolean))].sort((a,b)=>a-b).slice(0,16);
+  const src=pages.map(p=>`[[HAL ${p}]]\n${S.pages[p-1]||''}`).join('\n\n').slice(0,45000);
+  try{rep=await sample.json(`Kamu pemeriksa fakta yang teliti dan skeptis. Periksa setiap klaim HANYA terhadap teks sumber di bawah, bukan pengetahuan umum.
+Status per klaim: "didukung" (seluruh isi klaim tertulis atau tersirat jelas di sumber), "sebagian" (ada bagian yang ditambah, dilebihkan, atau digeneralisasi), "tidak_didukung" (tidak ada di sumber), "bertentangan" (berlawanan dengan sumber). Periksa angka, nama, tanggal, urutan, dan hubungan sebab-akibat secara persis.
+Lalu periksa konsistensi ANTAR klaim: klaim yang saling bertentangan, atau memakai angka/nama/istilah berbeda untuk hal yang sama.
+Balas HANYA JSON: {"hasil":[{"id":"","status":"","alasan":"maks 20 kata, Bahasa Indonesia"}],"konflik":[{"ids":["",""],"penjelasan":""}]}
+KLAIM:
+${JSON.stringify(claims.map(c=>({id:c.id,klaim:c.teks,halaman:c.hal,kutipan:c.kutipan})))}
+TEKS SUMBER:
+${src}`,{modelTier:'default'})}catch(e){rep=null}
+ }
+ const by={};(rep?.hasil||[]).forEach(r=>by[r.id]=r);
+ claims.forEach(c=>{const r=by[c.id];c.cek=r?{status:String(r.status||''),alasan:r.alasan||''}:null;c.level=level(c)});
+ return {checked:!!rep,konflik:(rep?.konflik||[]).filter(k=>Array.isArray(k.ids)),at:Date.now()};
+}
+const toClaims=(arr,pre)=>(Array.isArray(arr)?arr:[]).filter(x=>x&&x.teks).map((x,i)=>({...x,id:pre+(i+1)}));
+
+/* tampilan sumber per klaim */
+const LAB={ok:'Didukung sumber',warn:'Perlu dicek',bad:'Tidak cukup didukung'};
+function why(c){
+ const L=c.loc||{},m=[];
+ m.push({ok:'Kutipan cocok persis dengan teks asli',moved:`Kutipan ditemukan di hal. ${L.page}; nomor halaman dari AI dikoreksi`,near:`Kutipan hanya mirip (${Math.round((L.score||0)*100)}%) dengan teks asli`,short:'Kutipan terlalu pendek untuk diverifikasi',missing:'Kutipan TIDAK ditemukan di teks asli',none:'Tidak ada kutipan pendukung'}[L.st]||'');
+ m.push(c.cek?`Cek fakta: ${c.cek.status.replace('_',' ')}${c.cek.alasan?' — '+c.cek.alasan:''}`:'Cek fakta belum berjalan');
+ return m.filter(Boolean);
+}
+function srcTag(c){
+ if(!c)return '';
+ return `<span class="pill ${c.level}${c.flag?' fl':''}">${c.flag?'Ditandai keliru':LAB[c.level]}</span>${c.hal?`<button class="ref" data-ref="${c.hal}" data-q="${esc(c.kutipan||'')}">hal. ${c.hal}</button>`:''}
+ <details class="srcd"><summary>Sumber</summary>${c.kutipan?`<blockquote>${esc(c.kutipan)}${c.kutipan_id?`<span class="qid">${esc(c.kutipan_id)}</span>`:''}</blockquote>`:''}
+ <ul>${why(c).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="flagbtn" data-flag="${esc(c.id)}" aria-pressed="${!!c.flag}">${c.flag?'Batalkan tanda keliru':'Tandai keliru'}</button></details>`;
+}
+function report(claims,meta){
+ const n={ok:0,warn:0,bad:0},fl=claims.filter(c=>c.flag).length;claims.forEach(c=>n[c.level]++);
+ const byId={};claims.forEach(c=>byId[c.id]=c);
+ const kon=(meta?.konflik||[]).map(k=>`<li>${esc(k.ids.map(i=>byId[i]?`“${byId[i].teks.slice(0,60)}…”`:i).join(' vs '))}: ${esc(k.penjelasan||'')}</li>`).join('');
+ const tone=n.bad||kon?'bad':n.warn?'warn':'ok';
+ return `<div class="rep ${tone}"><div class="nums"><span><b>${n.ok}</b> didukung</span><span><b>${n.warn}</b> perlu dicek</span><span><b>${n.bad}</b> tidak cukup didukung</span>${fl?`<span><b>${fl}</b> ditandai keliru</span>`:''}</div>
+ <p class="small">${meta?.checked?'Setiap poin dicek dua kali: kutipannya dicocokkan kata per kata dengan teks asli, lalu faktanya diperiksa ulang oleh Claude terhadap halaman sumber.':'Kutipan sudah dicocokkan dengan teks asli, tetapi cek fakta belum berjalan. Tekan "Periksa ulang".'}</p>
+ ${kon?`<p><b>Tidak konsisten antar poin:</b></p><ul class="small">${kon}</ul>`:''}<button data-recheck class="small">Periksa ulang</button></div>`;
+}
+/* registri klaim yang sedang tampil, untuk tombol tanda keliru & periksa ulang */
+let CUR=null;
+function bindSrc(box,claims,onSave,onRecheck){
+ CUR={claims,onSave,onRecheck};
+ box.onclick=async e=>{
+  const r=e.target.closest('[data-ref]');if(r){S.hl={page:+r.dataset.ref,q:r.dataset.q};openReader(+r.dataset.ref-1);return}
+  const f=e.target.closest('[data-flag]');if(f){const c=CUR.claims.find(x=>x.id===f.dataset.flag);if(c){c.flag=!c.flag;await CUR.onSave();toast(c.flag?'Ditandai keliru dan disimpan':'Tanda dibatalkan')}return}
+  const rc=e.target.closest('[data-recheck]');if(rc&&CUR.onRecheck){rc.disabled=true;rc.textContent='Memeriksa…';await CUR.onRecheck()}
+ };
+}
+
+/* RINGKASAN */
+/* WAWASAN BAB */
+let sumVar='singkat';
+const getSum=v=>sumKey(S.cur,S.ch,v);
+function paneSum(){
+ const ex=getSum(sumVar);
+ $('#pane').innerHTML=`<div class="row" style="justify-content:space-between"><div class="seg" role="group" aria-label="Kedalaman"><button data-sv="singkat" aria-pressed="${sumVar==='singkat'}">Singkat · 2 menit</button><button data-sv="mendalam" aria-pressed="${sumVar==='mendalam'}">Mendalam · 8 menit</button></div>${sample?`<button id="sumGo" class="${ex?'':'pri'}">${ex?'Buat ulang':'Buat wawasan bab'}</button>`:''}</div>${needAI()}<div id="sumOut"></div>`;
+ $('#pane').querySelector('.seg').onclick=e=>{const v=e.target.closest('[data-sv]')?.dataset.sv;if(v){sumVar=v;paneSum()}};
+ if(ex)drawSum(ex.data);
+ else $('#sumOut').innerHTML=`<div class="card"><p class="big">Belum ada wawasan ${sumVar} untuk bab ini.</p><p class="mute" style="margin:0">${sample?'chaptr akan membaca bab ini lalu menyusun ringkasan, poin kunci, konsep, pertanyaan refleksi, dan penerapan praktis, lengkap dengan halaman sumber yang diverifikasi.':'Fitur AI belum aktif. Periksa ANTHROPIC_API_KEY di Vercel.'}</p></div>`;
+ const g=$('#sumGo');if(g)g.onclick=async()=>{
+  const out=$('#sumOut'),v=sumVar;busy(out,'chaptr sedang membaca bab ini…');
+  try{
+   const r=await sample.json(`Kamu asisten belajar. Susun wawasan SATU bab buku dalam Bahasa Indonesia, hanya dari isi teks, tanpa fakta dari luar.
+Varian: ${v==='singkat'?'singkat: 1 paragraf ringkasan, 3-4 poin kunci, 2 konsep, 2 pertanyaan refleksi, 2 penerapan':'mendalam: 3-4 paragraf ringkasan, 5-7 poin kunci, konsep penting lengkap, 3 pertanyaan refleksi, 3-4 penerapan'}.
+"penerapan" = cara konkret menerapkan isi bab dalam pekerjaan atau kehidupan sehari-hari pembaca.
+${SRC_RULES}
+Balas HANYA JSON: {"ide_utama":${CLAIM},"ringkasan":[${CLAIM}],"poin_kunci":[${CLAIM}],"istilah":[{"istilah":"","arti":"","halaman":0}],"pertanyaan_refleksi":[""],"penerapan":[""]}
+Judul bab: ${S.cur.chapters[S.ch].title}
+TEKS BAB:
+${chTextP(S.ch)}`,{modelTier:v==='mendalam'?'default':'quick'});
+   const d={v:2,varian:v,ide:toClaims([r.ide_utama],'ide'),ringkasan:toClaims(r.ringkasan,'r'),poin:toClaims(r.poin_kunci,'p'),istilah:r.istilah||[],refleksi:r.pertanyaan_refleksi||[],penerapan:r.penerapan||[]};
+   d.meta=await verify([...d.ide,...d.ringkasan,...d.poin]);
+   await saveOut('sum_'+v,d);paneSum();
+  }catch(e){aiErr(out,e);out.querySelector('[data-retry]').onclick=()=>$('#sumGo').click()}
+ };
+}
+function drawSum(d){
+ const all=[...d.ide,...d.ringkasan,...d.poin],box=$('#sumOut');
+ const li=c=>`<li class="cl ${c.level}${c.flag?' fl':''}"><span class="ct">${esc(c.teks)}</span> ${srcTag(c)}</li>`;
+ box.innerHTML=`${d.ide.map(c=>`<div class="cl ${c.level}${c.flag?' fl':''}" style="margin-top:22px"><p class="big"><span class="mark">${esc(c.teks)}</span></p>${srcTag(c)}</div>`).join('')}
+ <div class="sec"><h4>Ringkasan</h4><ul class="cls">${d.ringkasan.map(li).join('')}</ul></div>
+ <div class="sec"><h4>Poin kunci</h4><ul class="cls">${d.poin.map(li).join('')}</ul></div>
+ ${d.istilah.length?`<div class="sec"><h4>Konsep & definisi</h4><dl class="defs">${d.istilah.map(t=>`<div><dt>${esc(t.istilah)}</dt><dd>${esc(t.arti)}${+t.halaman?` <button class="ref" data-ref="${+t.halaman}" data-q="">hal. ${+t.halaman}</button>`:''}</dd></div>`).join('')}</dl></div>`:''}
+ ${d.refleksi.length?`<div class="sec"><h4>Pertanyaan refleksi</h4><ul class="pts">${d.refleksi.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`:''}
+ ${(d.penerapan||[]).length?`<div class="sec"><h4>Penerapan praktis</h4><ul class="pts">${d.penerapan.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`:''}
+ <div class="sec"><h4>Verifikasi sumber</h4>${report(all,d.meta)}</div>`;
+ const k='sum_'+(d.varian||'singkat');
+ bindSrc(box,all,async()=>{all.forEach(c=>c.level=level(c));await saveOut(k,d);drawSum(d)},async()=>{d.meta=await verify(all);await saveOut(k,d);drawSum(d)});
+}
+
+/* UJI PEMAHAMAN */
+function quizMeta(){
+ const at=S.attempts.filter(a=>a.bookId===S.cur.id&&a.ch===S.ch).sort((a,c)=>c.at-a.at),best=bestQuiz(S.cur.id,S.ch);
+ $('#qzMeta').innerHTML=`<div class="mast"><div><b>${best==null?'–':best+'%'}</b><span>Penguasaan bab</span></div><div><b>${at.length}</b><span>Kali dikerjakan</span></div><div><b>${at[0]?at[0].score+'/'+at[0].total:'–'}</b><span>Skor terakhir</span></div></div>`;
+ $('#qzHist').innerHTML=(at[0]?.wrong?.length?`<div class="sec"><h4>Tinjau jawaban yang salah</h4>${at[0].wrong.map(w=>`<div class="card"><p style="margin-top:0"><b>${esc(w.q)}</b></p><p class="small">Jawabanmu: <s>${esc(w.yours)}</s><br>Jawaban benar: <b>${esc(w.right)}</b></p><p class="small mute">${esc(w.exp||'')}</p>${w.hal?`<button class="ref" data-ref="${w.hal}" data-q="${esc(w.kut||'')}">hal. ${w.hal}</button>`:''}</div>`).join('')}</div>`:'')
+  +(at.length?`<div class="sec"><h4>Riwayat</h4><ul class="hist">${at.slice(0,8).map(a=>`<li><span>${new Date(a.at).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span><b>${a.score}/${a.total}</b></li>`).join('')}</ul></div>`:'');
+}
+function paneQuiz(){
+ const ex=S.outputs[outKey('quiz')];const ok=ex?.data?.v===2;
+ $('#pane').innerHTML=`<div id="qzMeta"></div><div class="row" style="margin-top:16px">${sample?`<button class="${ok?'':'pri'}" id="qzGo">${ok?'Buat soal baru':'Buat kuis 5 soal'}</button>`:''}${ok?'<button id="qzAgain">Ulangi kuis</button>':''}<span id="score" class="mute"></span></div>${needAI()}<div id="qzOut"></div><div id="qzHist"></div>`;
+ quizMeta();
+ $('#pane').onclick=e=>{const r=e.target.closest('[data-ref]');if(r&&!r.closest('#qzOut')){S.hl={page:+r.dataset.ref,q:r.dataset.q};openReader(+r.dataset.ref-1)}};
+ if(ok)drawQuiz(ex.data);else $('#qzOut').innerHTML=`<div class="card"><p class="big">Uji pemahamanmu tentang bab ini.</p><p class="mute" style="margin:0">${sample?'Lima soal pilihan ganda, pembahasan langsung setelah menjawab, dan kunci jawaban yang dicek ke halaman sumber.':'Fitur AI belum aktif. Periksa ANTHROPIC_API_KEY di Vercel.'}</p></div>`;
+ const a=$('#qzAgain');if(a)a.onclick=()=>drawQuiz(ex.data);
+ const g=$('#qzGo');if(g)g.onclick=async()=>{
+  const out=$('#qzOut');busy(out,'Menyusun soal dari bab ini…');
+  try{
+   const r=await sample.json(`Buat 5 soal pilihan ganda Bahasa Indonesia untuk menguji PEMAHAMAN satu bab buku (bukan hafalan nomor halaman). Campur mudah, sedang, sulit. Pengecoh masuk akal. Jawaban benar harus bisa dibuktikan dari teks.
+${SRC_RULES}
+Untuk tiap soal, "halaman" dan "kutipan" adalah bukti jawaban yang benar.
+Balas HANYA JSON: {"soal":[{"pertanyaan":"","opsi":["","","",""],"benar":0,"penjelasan":"1-2 kalimat","halaman":0,"kutipan":"","kutipan_id":""}]}
+TEKS BAB:
+${chTextP(S.ch)}`);
+   const soal=(r.soal||[]).filter(q=>Array.isArray(q.opsi)&&q.opsi.length>1&&q.opsi[q.benar]!=null);
+   soal.forEach((q,i)=>q.klaim={id:'q'+(i+1),teks:`${q.pertanyaan} Jawaban: ${q.opsi[q.benar]}`,halaman:q.halaman,kutipan:q.kutipan,kutipan_id:q.kutipan_id});
+   const d={v:2,soal};d.meta=await verify(soal.map(q=>q.klaim));
+   await saveOut('quiz',d);paneQuiz();
+  }catch(e){aiErr(out,e);out.querySelector('[data-retry]').onclick=()=>$('#qzGo').click()}
+ };
+}
+function drawQuiz(d){
+ const qs=d.soal,all=qs.map(q=>q.klaim);let got=0,done=0;const wrong=[];const box=$('#qzOut');
+ $('#score').textContent='';
+ box.innerHTML=qs.map((q,i)=>`<div class="card" data-q="${i}"><p class="small mute" style="margin:0 0 4px">Soal ${i+1} dari ${qs.length}</p><p style="font:500 19px/1.4 Lora,serif;margin:0 0 8px">${esc(q.pertanyaan)}</p>
+ ${q.klaim.level==='bad'||q.klaim.flag?'<p class="warnline">Kunci jawaban soal ini tidak cukup didukung teks. Anggap sebagai latihan saja.</p>':''}
+ ${q.opsi.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<div class="exp hide small"><p></p>${srcTag(q.klaim)}</div></div>`).join('')+`<div class="sec"><h4>Verifikasi kunci jawaban</h4>${report(all,d.meta)}</div>`;
+ bindSrc(box,all,async()=>{all.forEach(c=>c.level=level(c));await saveOut('quiz',d);drawQuiz(d)},async()=>{d.meta=await verify(all);await saveOut('quiz',d);drawQuiz(d)});
+ const base=box.onclick;
+ box.onclick=async e=>{
+  const b=e.target.closest('.opt');if(!b)return base(e);const card=b.closest('[data-q]');if(card.dataset.done)return;
+  const q=qs[+card.dataset.q],j=+b.dataset.o;card.dataset.done=1;done++;
+  card.querySelectorAll('.opt').forEach((x,k)=>{if(k===q.benar)x.classList.add('ok');else if(k===j)x.classList.add('no')});
+  if(j===q.benar)got++;else wrong.push({q:q.pertanyaan,yours:q.opsi[j],right:q.opsi[q.benar],exp:q.penjelasan,hal:q.klaim.hal,kut:q.klaim.kutipan});
+  const ex=card.querySelector('.exp');ex.querySelector('p').textContent=(j===q.benar?'Benar. ':'Belum tepat. ')+(q.penjelasan||'');ex.classList.remove('hide');
+  $('#score').textContent=`Skor ${got}/${qs.length}`;
+  if(done===qs.length){const a={id:uid(),bookId:S.cur.id,ch:S.ch,score:got,total:qs.length,wrong,at:Date.now()};S.attempts.push(a);store.put('attempts',a.id,a).catch(()=>{});
+   $('#score').textContent=`Selesai · skor ${got}/${qs.length} tersimpan`;quizMeta();}
+ };
+}
+
+/* PODCAST STUDIO */
+const PS={rate:1,edit:false,state:'idle',i:-1,seg:null};
+function stopPod(){try{tts&&tts.stop()}catch(e){}}
+function panePod(){
+ const ex=S.outputs[outKey('pod')];const ok=ex?.data?.v===2;const b=S.cur;PS.edit=false;
+ $('#pane').innerHTML=`<div id="podOut"></div>
+ <div class="row" style="margin-top:16px">${sample?`<select id="podLen" aria-label="Durasi"><option value="5">±5 menit</option><option value="10">±10 menit</option></select><button class="${ok?'':'pri'}" id="podGo">${ok?'Buat ulang episode':'Buat episode bab ini'}</button>`:''}</div>${needAI()}
+ <div class="sec"><h4>Daftar episode · ${esc(b.title)}</h4><ul class="plist">${b.chapters.map((c,i)=>{const o=outOf(b,i,'pod');return `<li><button data-pch="${i}" aria-current="${i===S.ch}"><span>Bab ${i+1} · ${esc(c.title)}</span><span class="mute small">${o?.data?.segmen?'≈ '+podMin(o.data)+' menit':'Belum dibuat'}</span></button></li>`}).join('')}</ul></div>`;
+ $('#pane').querySelector('.plist').onclick=e=>{const t=e.target.closest('[data-pch]');if(t){stopPod();openChapter(+t.dataset.pch,'pod')}};
+ if(ok)drawPod(ex.data);else $('#podOut').innerHTML=`<div class="card"><p class="big">Belum ada episode untuk bab ini.</p><p class="mute" style="margin:0">Dua host, Rani dan Dimas, membahas isi bab dalam obrolan santai berbahasa Indonesia. Setiap bagian yang menyampaikan isi buku punya rujukan halaman.</p></div>`;
+ const g=$('#podGo');if(g)g.onclick=async()=>{
+  const out=$('#podOut'),m=+$('#podLen').value;busy(out,'Menulis naskah obrolan dua host…');
+  try{
+   const r=await sample.json(`Tulis naskah podcast santai Bahasa Indonesia tentang SATU bab buku, dua host: Host A (Rani) memandu, Host B (Dimas) bertanya dan memberi contoh sehari-hari. Durasi ±${m} menit (±${m*140} kata). Pembuka singkat menyebut judul bab, isi dari poin-poin bab, penutup dengan satu hal untuk diingat. Hanya dari isi teks; contoh sehari-hari boleh, tetapi jangan disebut sebagai isi buku.
+${SRC_RULES}
+Setiap segmen yang menyampaikan ISI BUKU wajib punya "halaman" dan "kutipan". Segmen basa-basi atau contoh karangan host: "halaman": 0 dan "kutipan": "".
+Balas HANYA JSON: {"judul":"","segmen":[{"host":"A","teks":"maks 400 karakter","halaman":0,"kutipan":"","kutipan_id":""}]}
+Judul bab: ${S.cur.chapters[S.ch].title}
+TEKS BAB:\n${chTextP(S.ch)}`,{modelTier:'default'});
+   const seg=(r.segmen||[]).filter(s=>s.teks).map((s,i)=>({...s,id:'s'+(i+1)}));
+   const d={v:2,judul:r.judul||'Episode',segmen:seg};d.meta=await verify(seg.filter(s=>s.kutipan));
+   await saveOut('pod',d);panePod();
+  }catch(e){aiErr(out,e);out.querySelector('[data-retry]').onclick=()=>$('#podGo').click()}
+ };
+}
+function drawPod(d){
+ const seg=d.segmen,claims=seg.filter(s=>s.kutipan),box=$('#podOut'),b=S.cur;PS.seg=seg;
+ const tot=podWords(d);let acc=0;const cum=seg.map(s=>{const st=acc;acc+=String(s.teks).split(/\s+/).length;return [st,acc]});
+ const bars=[...Array(72)].map((_,i)=>{const pos=(i+.5)/72*tot;let k=cum.findIndex(c=>pos<c[1]);if(k<0)k=seg.length-1;let h=0;const t=String(seg[k].teks);for(let j=0;j<t.length;j+=5)h=(h*31+t.charCodeAt(j)+i*13)%997;return {k,h:22+h%78}});
+ box.innerHTML=`<div class="card"><div class="player">${coverHTML(b)}<div><p class="eyebrow">Bab ${S.ch+1} · ${esc(b.chapters[S.ch].title)} · ≈ ${podMin(d)} menit</p><h3>${esc(d.judul)}</h3>
+  <div class="wave" id="wave" title="Klik untuk memutar dari bagian ini">${bars.map(x=>`<i data-k="${x.k}" style="height:${x.h}%"></i>`).join('')}</div>
+  <div class="pctl">${tts?`<button class="playc" id="play" aria-label="Putar">▶</button><select id="rate" aria-label="Kecepatan putar">${[.75,1,1.25,1.5].map(r=>`<option value="${r}" ${r===PS.rate?'selected':''}>${r}×</option>`).join('')}</select>`:'<span class="small mute">Suara podcast segera hadir. Naskah sudah bisa dibaca, diedit, dan diunduh.</span>'}<span id="podState" class="small mute"></span></div></div></div>
+  <div class="row" style="margin-top:18px"><button id="podEdit">${PS.edit?'Simpan naskah':'Edit naskah'}</button>${PS.edit?'<button id="podCancel">Batal</button>':''}${downloads?'<button id="podTxt">Unduh naskah (.txt)</button>':''}</div>
+  </div>
+ <div class="sec"><h4>Naskah</h4><div id="lines">${seg.map((s,i)=>`<div class="line ${s.kutipan?'cl '+s.level+(s.flag?' fl':''):''}" data-i="${i}"><b>${s.host==='B'?'Dimas':'Rani'}</b> ${PS.edit?`<textarea data-ed="${i}" rows="3" aria-label="Teks segmen ${i+1}">${esc(s.teks)}</textarea>`:esc(s.teks)} ${s.kutipan&&!PS.edit?srcTag(s):''}</div>`).join('')}</div></div>
+ <div class="sec"><h4>Verifikasi sumber</h4>${report(claims,d.meta)}</div>`;
+ bindSrc(box,claims,async()=>{claims.forEach(c=>c.level=level(c));await saveOut('pod',d);drawPod(d)},async()=>{d.meta=await verify(claims);await saveOut('pod',d);drawPod(d)});
+ const base=box.onclick;
+ box.onclick=e=>{const w=e.target.closest('#wave i');if(w&&tts){stopPod();setTimeout(()=>playFrom(+w.dataset.k),150);return}base(e)};
+ markLine(PS.state==='idle'?-1:PS.i);
+ $('#podEdit').onclick=async()=>{
+  if(!PS.edit){stopPod();PS.edit=true;drawPod(d);return}
+  document.querySelectorAll('[data-ed]').forEach(t=>{const s=seg[+t.dataset.ed],v=t.value.trim();if(v&&v!==s.teks){s.teks=v;if(s.kutipan){s.cek=null;s.level=level(s)}}});
+  PS.edit=false;await saveOut('pod',d);drawPod(d);toast('Naskah disimpan. Bagian yang diubah ditandai Perlu dicek.');
+ };
+ const cc=$('#podCancel');if(cc)cc.onclick=()=>{PS.edit=false;drawPod(d)};
+ const tx=$('#podTxt');if(tx)tx.onclick=async()=>{try{await downloads.save({filename:`podcast-bab-${S.ch+1}.txt`,data:`${d.judul}\n${b.title} · Bab ${S.ch+1}: ${b.chapters[S.ch].title}\n\n`+seg.map(s=>`${s.host==='B'?'Dimas':'Rani'}: ${s.teks}`).join('\n\n')})}catch(e){}};
+ if(!tts)return;
+ $('#play').onclick=()=>{try{if(PS.state==='speaking')tts.pause();else if(PS.state==='paused')tts.resume();else playFrom(PS.i>=0&&PS.i<seg.length-1?PS.i:0)}catch(e){}};
+ $('#rate').onchange=e=>{PS.rate=+e.target.value;try{tts.setRate?.(PS.rate)}catch(x){}};
+}
+function markLine(i){PS.i=i;document.querySelectorAll('#lines .line').forEach(l=>l.classList.toggle('now',+l.dataset.i===i));document.querySelectorAll('#wave i').forEach(x=>x.classList.toggle('p',i>=0&&+x.dataset.k<=i))}
+async function playFrom(k){
+ const seg=PS.seg;if(!seg||!tts)return;
+ try{await tts.speak(seg.slice(k).map((s,j)=>({text:String(s.teks).slice(0,1900),voice:s.host==='B'?'rounded':'airy',language:'id',rate:PS.rate,id:String(k+j)})))}catch(e){if(e?.code==='rate_limited')toast('Tunggu sebentar lalu putar lagi')}
+}
+function wireTTS(){
+ if(!tts)return;
+ tts.onLine?.(({id})=>{if(id!=null){markLine(+id);document.querySelector(`#lines [data-i="${id}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+ tts.onState?.(({state})=>{PS.state=state;const p=$('#play');if(p){p.textContent=state==='speaking'?'❚❚':'▶';p.setAttribute('aria-label',state==='speaking'?'Jeda':'Putar')}const e=$('#podState');if(e)e.textContent=state==='speaking'?'Sedang diputar':state==='paused'?'Dijeda':'';if(state==='idle')markLine(-1)});
+}
+
+/* TANYA BAB */
+function paneQA(){
+ const k='qa';const hist=S.outputs[outKey(k)]?.data||[];
+ $('#pane').innerHTML=chHead()+needAI()+`<div class="card"><div id="chat">${hist.length?'':'<p class="mute small">Tanya Chaptr apa saja tentang bab ini. Jawaban hanya diambil dari isi bab, lengkap dengan halaman dan kutipan sumbernya.</p>'}</div>
+ ${sample?`<div class="sugg" id="sugg">${['Apa gagasan utama bab ini?','Bagaimana menerapkan bab ini di tim saya?','Contoh nyata apa yang dibahas?','Istilah apa yang perlu saya pahami?'].map(q=>`<button type="button" data-sq="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}<form id="qaF" class="row"><input id="qaIn" style="flex:1" placeholder="Contoh: apa bedanya membaca ulang dan menguji diri?" ${sample?'':'disabled'}><button class="pri" ${sample?'':'disabled'}>Kirim</button></form>
+ ${hist.length?'<button id="qaClr" class="small" style="margin-top:8px">Hapus riwayat</button>':''}</div>`;
+ const chat=$('#chat');
+ const claimsAll=()=>hist.flatMap(m=>m.klaim||[]);
+ const draw=()=>{
+  chat.innerHTML=hist.map((m,i)=>{
+   if(m.r==='u')return `<div class="msg u">${esc(m.t)}</div>`;
+   if(!m.klaim)return `<div class="msg a">${esc(m.t)}</div>`;
+   const n={ok:0,warn:0,bad:0};m.klaim.forEach(c=>n[c.level]++);
+   const weak=!m.cukup||!m.klaim.length||n.bad>0||m.klaim.some(c=>c.flag)||!n.ok;
+   const note=!m.cukup?'Bab ini tidak cukup untuk menjawab pertanyaan ini.':!m.klaim.length?'Jawaban tanpa kutipan sumber.':n.bad?`${n.bad} dari ${m.klaim.length} pernyataan tidak didukung teks asli.`:m.klaim.some(c=>c.flag)?'Ada pernyataan yang kamu tandai keliru.':!n.ok?'Belum ada pernyataan yang terverifikasi penuh.':'';
+   return `<div class="msg a">${weak?`<p class="warnline">Tidak cukup didukung sumber: ${esc(note)}${m.catatan?' '+esc(m.catatan):''}</p>`:''}${esc(m.t)}
+   ${m.klaim.length?`<ul class="cls">${m.klaim.map(c=>`<li class="cl ${c.level}${c.flag?' fl':''}"><span class="ct">${esc(c.teks)}</span> ${srcTag(c)}</li>`).join('')}</ul>`:''}
+   ${m.konflik?.length?`<p class="small"><b>Tidak konsisten:</b> ${esc(m.konflik.map(k=>k.penjelasan).join('; '))}</p>`:''}</div>`}).join('');
+  bindSrc(chat,claimsAll(),async()=>{claimsAll().forEach(c=>c.level=level(c));await saveOut(k,hist);draw()},null);
+ };
+ if(hist.length)draw();
+ const clr=$('#qaClr');if(clr)clr.onclick=async()=>{await saveOut(k,[]);paneQA()};
+ $('#qaF').onsubmit=async e=>{
+  e.preventDefault();const q=$('#qaIn').value.trim();if(!q)return;$('#qaIn').value='';
+  const id=hist.length;hist.push({r:'u',t:q});hist.push({r:'a',t:'Mencari jawaban di bab ini…'});draw();
+  const others=S.cur.chapters.map((c,i)=>i===S.ch?'':`- ${c.title}`).filter(Boolean).join('\n');
+  try{
+   const r=await sample.json(`Jawab pertanyaan pembaca tentang SATU bab buku, dalam Bahasa Indonesia, singkat dan jelas, HANYA dari teks bab.
+Jika bab tidak memuat jawabannya, set "cukup_didukung" false, jangan menebak, isi "catatan" dengan apa yang tidak ada, dan sebutkan bab lain yang mungkin relevan dari daftar.
+Pecah jawaban menjadi pernyataan-pernyataan di "klaim"; setiap pernyataan punya halaman dan kutipan.
+${SRC_RULES}
+Balas HANYA JSON: {"cukup_didukung":true,"jawaban":"","klaim":[${CLAIM}],"catatan":""}
+Bab lain:\n${others}
+Percakapan sebelumnya:\n${hist.slice(0,-2).map(m=>(m.r==='u'?'Pembaca: ':'Kamu: ')+m.t).join('\n').slice(-3000)}
+Pertanyaan baru: ${q}
+TEKS BAB:
+${chTextP(S.ch,45000)}`,{cache:false});
+   const m={r:'a',t:r.jawaban||'',cukup:r.cukup_didukung!==false,catatan:r.catatan||'',klaim:toClaims(r.klaim,'m'+id+'_')};
+   hist[hist.length-1]={r:'a',t:'Memverifikasi sumber jawaban…'};draw();
+   const meta=await verify(m.klaim);m.konflik=meta.konflik;m.checked=meta.checked;
+   hist[hist.length-1]=m;draw();await saveOut(k,hist);
+  }catch(err){hist[hist.length-1]={r:'a',t:'Maaf, belum bisa menjawab sekarang. Coba lagi.'};draw()}
+ };
+ const sg=$('#sugg');if(sg)sg.onclick=e=>{const b=e.target.closest('[data-sq]');if(b){$('#qaIn').value=b.dataset.sq;$('#qaF').requestSubmit()}};
+}
+
+/* ---------- ATUR BAB ---------- */
+function paneEdit(){
+ const b=S.cur;const n=b.pageCount||b.pages.length;
+ $('#edCh').innerHTML=`<h2 style="font-size:26px">Susunan bab</h2><p class="mute small">${b.chapters.length} bab terdeteksi dari ${n} halaman. Ubah judul atau halaman mulai, hapus pemisah untuk menggabungkan bab, atau tambah pemisah baru.${b.demo?' Buku contoh tidak bisa diubah.':''}</p>
+ <div class="card"><div class="ed small mute"><span>Judul bab</span><span>Mulai hal.</span><span></span></div>
+ ${b.chapters.map((c,i)=>`<div class="ed"><input data-t="${i}" value="${esc(c.title)}" aria-label="Judul bab ${i+1}"><input data-s="${i}" type="number" min="1" max="${n}" value="${c.start+1}" ${i===0?'disabled':''} aria-label="Halaman mulai"><button data-rm="${i}" ${i===0?'disabled':''} aria-label="Gabungkan dengan bab sebelumnya">Gabung ↑</button></div>`).join('')}
+ <div class="row" style="margin-top:10px"><button id="addCh">+ Pemisah bab</button><button class="pri" id="saveCh" ${b.demo?'disabled':''}>Simpan susunan bab</button></div></div>`;
+ const read=()=>b.chapters.map((c,i)=>({title:$(`[data-t="${i}"]`).value.trim()||c.title,start:i===0?0:Math.max(1,Math.min(n,+$(`[data-s="${i}"]`).value||1))-1}));
+ $('#edCh').onclick=e=>{
+  const rm=e.target.dataset?.rm;
+  if(rm){b.chapters=read();b.chapters.splice(+rm,1);paneEdit()}
+  if(e.target.id==='addCh'){b.chapters=read();const last=b.chapters[b.chapters.length-1];b.chapters.push({title:'Bab baru',start:Math.min(n-1,last.start+1)});paneEdit()}
+  if(e.target.id==='saveCh'){
+   const ch=read().sort((a,c)=>a.start-c.start).filter((c,i,a)=>i===0||c.start>a[i-1].start);b.chapters=ch;
+   store.put('books',b.id,b).then(()=>toast('Susunan bab disimpan'),()=>toast('Gagal menyimpan'));
+   S.ch=0;renderChapters();paneEdit();
+  }
+ };
+}
+
+/* ---------- PEMBACA ---------- */
+const R=Object.assign({fs:19,lh:'1.7',th:'auto'},LS.get('bcs_reader',{}));
+function applyR(){const rd=$('#rd');rd.classList.remove('sepia','night','light');if(R.th!=='auto')rd.classList.add(R.th);
+ $('#rdText').style.setProperty('--fs',R.fs+'px');$('#rdText').style.setProperty('--lh',R.lh);$('#lhSel').value=R.lh;LS.set('bcs_reader',R);if(S.view&&S.view!=='pdf')requestAnimationFrame(sizeInk)}
+function paras(t,q,anns){
+ paras.found=false;
+ if(!t.trim())return '<p class="empty">Halaman ini tidak berisi teks (mungkin gambar). Coba tampilan "Halaman asli".</p>';
+ const blocks=t.split(/\n\s*\n/);
+ const out=(blocks.length>1?blocks:t.split('\n').reduce((a,l)=>{const L=a[a.length-1];if(!L||/[.!?:"”]$/.test(L)&&l.length&&/^[A-Z"“0-9•-]/.test(l)&&L.length>60)a.push(l);else a[a.length-1]=L+' '+l;return a},[])).map(p=>p.replace(/\s*\n\s*/g,' ').trim());
+ let re=null;if(q){const w=norm(q).split(' ').filter(Boolean);if(w.length>=3)re=new RegExp(w.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[^\\p{L}\\p{N}]+'),'iu')}
+ return out.map((p,pi)=>{
+  const RG=[];
+  if(re&&!paras.found){const m=p.match(re);if(m){paras.found=true;RG.push({s:m.index,e:m.index+m[0].length,o:'<mark id="hlm">'})}}
+  (anns||[]).forEach(a=>(a.segs||[]).forEach(g=>{if(g.pi!==pi||!g.text)return;let st=p.slice(g.s,g.e)===g.text?g.s:p.indexOf(g.text);
+   if(st>=0)RG.push({s:st,e:st+g.text.length,o:`<mark class="an c-${esc(a.color)}${a.note?' nt':''}" data-an="${esc(a.id)}" title="${esc(a.note||'Klik untuk menulis catatan')}">`})}));
+  RG.sort((x,y)=>x.s-y.s);let h='',i=0;
+  for(const r of RG){if(r.s<i)continue;h+=esc(p.slice(i,r.s))+r.o+esc(p.slice(r.s,r.e))+'</mark>';i=r.e}
+  return `<p class="tx">${h+esc(p.slice(i))}</p>`}).join('');
+}
+let saveT,renderTok=0;
+async function goPage(p,opt={}){
+ const b=S.cur,n=S.pages.length;p=Math.max(0,Math.min(n-1,p));S.page=p;
+ const ci=chOfPage(b,p);
+ $('#rdTitle').textContent=`${b.title} · Bab ${ci+1}: ${b.chapters[ci].title}`;if($('#rd').classList.contains('navopen'))drawRdNav();
+ $('#rdInfo').textContent=`Hal. ${p+1} / ${n} · ${Math.round((p+1)/n*100)}%`;
+ $('#rdRange').max=n;$('#rdRange').value=p+1;
+ $('#prev').disabled=p===0;$('#next').disabled=p===n-1;
+ const marked=S.marks.some(m=>m.bookId===b.id&&m.page===p);$('#bm').setAttribute('aria-pressed',marked);$('#bm').textContent=marked?'Ditandai':'Tandai';
+ const tok=++renderTok;
+ const hlHere=S.hl&&S.hl.page===p+1;
+ if(S.mode==='pdf'&&S.pdf&&!hlHere){
+  $('#rdText').classList.add('hide');const cv=$('#rdCanvas');cv.classList.remove('hide');
+  const pg=await S.pdf.getPage(p+1);if(tok!==renderTok)return;
+  const w=Math.min($('#rdBody').clientWidth-32,900);const v0=pg.getViewport({scale:1});const sc=w/v0.width;const dpr=window.devicePixelRatio||1;
+  const vp=pg.getViewport({scale:sc*dpr});cv.width=vp.width;cv.height=vp.height;cv.style.width=(vp.width/dpr)+'px';
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;if(tok!==renderTok)return;S.view='pdf';
+ }else{
+  $('#rdCanvas').classList.add('hide');$('#rdText').classList.remove('hide');
+  const src=S.pages[p]||'';
+  if(hlHere){
+   S.view='orig';const body=paras(src,S.hl.q,annsFor(p,'orig'));
+   $('#rdText').innerHTML=`<div class="hlbar"><b>Halaman sumber (teks asli)</b>${S.hl.q?`<span>“${esc(S.hl.q)}”</span><span class="small">${paras.found?'Kutipan disorot di bawah.':'Kutipan ini tidak ditemukan persis di halaman ini; periksa dengan teliti.'}</span>`:''}<button id="hlX">Tutup sorotan</button></div>`+body;
+   $('#hlX').onclick=()=>{S.hl=null;goPage(S.page)};
+  }else if(S.tr&&sample&&src.trim()){
+   const c=S.outputs[trKey(p)];
+   if(c){S.view='tr';$('#rdText').innerHTML='<p class="trn">Terjemahan Bahasa Indonesia oleh Claude · tekan "Lihat asli" untuk teks asli</p>'+paras(c.data.text,null,annsFor(p,'tr'))}
+   else{S.view='orig';$('#rdText').innerHTML='<p class="trn">Menerjemahkan halaman ini…</p>'+paras(src,null,annsFor(p,'orig'));
+    translatePage(p).then(()=>{if(tok===renderTok&&S.page===p)goPage(p,{keep:true})}).catch(e=>{if(tok===renderTok)$('#rdText').querySelector('.trn').textContent='Terjemahan belum berhasil. Teks asli ditampilkan; coba buka halaman ini lagi.'})}
+   translatePage(p+1).catch(()=>{});
+  }else{S.view='orig';$('#rdText').innerHTML=paras(src,null,annsFor(p,'orig'))}
+ }
+ if(!opt.keep)$('#rdBody').scrollTop=0;sizeInk();drawTicks();logPage(p);if(hlHere)document.getElementById('hlm')?.scrollIntoView({block:'center'});
+ S.progress[b.id]={id:b.id,page:p,at:Date.now()};
+ clearTimeout(saveT);saveT=setTimeout(()=>store.put('progress',b.id,{page:p,at:Date.now()}).catch(()=>{}),700);
+}
+const trKey=p=>S.cur.id+'_tr_'+p;
+const trRun={};
+function translatePage(p){
+ const b=S.cur;if(p<0||p>=S.pages.length||!sample)return Promise.resolve();
+ const k=trKey(p);if(S.outputs[k])return Promise.resolve();
+ if(trRun[k])return trRun[k];
+ const src=S.pages[p]||'';if(!src.trim())return Promise.resolve();
+ trRun[k]=sample(`Terjemahkan teks halaman buku berikut ke Bahasa Indonesia yang alami dan enak dibaca, setia pada makna aslinya.
+Aturan: pertahankan pembagian paragraf (pisahkan paragraf dengan satu baris kosong; gabungkan baris yang terpotong di tengah kalimat). Istilah teknis penting: tulis terjemahannya lalu istilah aslinya dalam kurung saat pertama muncul. Nama orang dan judul karya tidak diterjemahkan. Jika teks sudah berbahasa Indonesia, kembalikan apa adanya. Balas HANYA hasil terjemahan, tanpa komentar.
+Judul buku: ${b.title}
+
+TEKS:
+${src}`,{modelTier:'quick'}).then(async r=>{
+  const o={data:{text:r.text.trim()},at:Date.now()};S.outputs[k]={id:k,...o};
+  try{await store.put('outputs',k,o)}catch(e){}
+ }).finally(()=>{delete trRun[k]});
+ return trRun[k];
+}
+function setTr(on){S.tr=on;LS.set('bcs_tr_'+S.cur.id,on);$('#trO').setAttribute('aria-pressed',!on);$('#trI').setAttribute('aria-pressed',on);
+ if(on&&S.mode==='pdf'){S.mode='text';$('#rdMode').textContent='Halaman asli'}}
+async function openReader(p){
+ $('#rd').classList.remove('hide');document.body.style.overflow='hidden';applyR();
+ S.pdf=null;S.mode=LS.get('bcs_mode_'+S.cur.id,'text');
+ $('#rdMode').classList.toggle('hide',!S.cur.hasPdf);
+ if(S.cur.hasPdf){S.pdf=await loadPdf(S.cur);if(!S.pdf){$('#rdMode').classList.add('hide');S.mode='text'}}
+ $('#rdMode').textContent=S.mode==='pdf'?'Teks bersih':'Halaman asli';
+ $('#rdTr').classList.toggle('hide',!sample);setTr(!!sample&&LS.get('bcs_tr_'+S.cur.id,false));
+ setNav(innerWidth>900&&LS.get('bcs_nav',true));
+ goPage(p);$('#next').focus();
+}
+function closeReader(){S.hl=null;if(P.on)setPen(false);clearSel();closePanels(true);$('#rd').classList.add('hide');document.body.style.overflow='';$('#rdSet').classList.add('hide');$('#rdMarks').classList.add('hide');
+ S.ch=chOfPage(S.cur,S.page);refresh()}
+$('#rdClose').onclick=closeReader;
+$('#prev').onclick=()=>goPage(S.page-1);$('#next').onclick=()=>goPage(S.page+1);
+$('#rdRange').onchange=e=>goPage(+e.target.value-1);
+$('#rdTr').onclick=e=>{const v=e.target.closest('[data-tr]');if(!v)return;const on=v.dataset.tr==='id';if(on!==!!S.tr){setTr(on);goPage(S.page)}};
+$('#rdMode').onclick=()=>{S.mode=S.mode==='pdf'?'text':'pdf';if(S.mode==='pdf'&&S.tr)setTr(false);LS.set('bcs_mode_'+S.cur.id,S.mode);$('#rdMode').textContent=S.mode==='pdf'?'Teks bersih':'Halaman asli';goPage(S.page)};
+const PANELS=['rdSet','rdMarks','anBox','rdAI'];
+function anyPanel(){return PANELS.some(id=>!$('#'+id).classList.contains('hide'))}
+function syncShade(){const on=anyPanel();$('#rdShade').classList.toggle('hide',!on);$('#aiBtn').setAttribute('aria-expanded',!$('#rdAI').classList.contains('hide'));$('#rdSetBtn').setAttribute('aria-expanded',!$('#rdSet').classList.contains('hide'));$('#rdMarksBtn').setAttribute('aria-expanded',!$('#rdMarks').classList.contains('hide'))}
+function closePanels(force){
+ if(!$('#anBox').classList.contains('hide')&&!force&&AN&&$('#anNote').value.trim()!==(AN.ann?.note||'').trim()){toast('Catatan belum disimpan. Tekan Simpan, atau Tutup ✕ untuk membatalkan');return false}
+ PANELS.forEach(id=>$('#'+id).classList.add('hide'));AN=null;syncShade();return true}
+function openPanel(id){const was=!$('#'+id).classList.contains('hide');closePanels(true);if(!was){$('#'+id).classList.remove('hide');$('#'+id).querySelector('[data-close]')?.focus()}syncShade()}
+$('#rdSetBtn').onclick=()=>openPanel('rdSet');
+$('#rdShade').onclick=()=>closePanels();
+$('#rd').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closePanels(true)});
+$('#fsM').onclick=()=>{R.fs=Math.max(14,R.fs-1);applyR()};$('#fsP').onclick=()=>{R.fs=Math.min(30,R.fs+1);applyR()};
+$('#lhSel').onchange=e=>{R.lh=e.target.value;applyR()};
+$('#rdSet').addEventListener('click',e=>{const t=e.target.dataset?.th;if(t){R.th=t;applyR()}});
+document.addEventListener('keydown',e=>{if($('#rd').classList.contains('hide')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'&&anyPanel()){closePanels(true);return}
+ if(e.key==='ArrowRight')goPage(S.page+1);if(e.key==='ArrowLeft')goPage(S.page-1);if(e.key==='Escape')closeReader()});
+let tx=null,ty=0;
+$('#rdBody').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('#rdBody').addEventListener('touchend',e=>{if(tx==null||P.on||!window.getSelection().isCollapsed){tx=null;return}const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)goPage(S.page+(dx<0?1:-1))},{passive:true});
+window.addEventListener('resize',()=>{if(!$('#rd').classList.contains('hide')&&S.mode==='pdf')goPage(S.page)});
+
+/* penanda */
+$('#bm').onclick=async()=>{
+ const b=S.cur,p=S.page;const ex=S.marks.find(m=>m.bookId===b.id&&m.page===p);
+ if(ex){S.marks=S.marks.filter(m=>m!==ex);await store.del('bookmarks',ex.id).catch(()=>{});toast('Penanda dihapus')}
+ else{const m={id:uid(),bookId:b.id,page:p,note:(S.pages[p]||'').replace(/\s+/g,' ').slice(0,80),at:Date.now()};S.marks.push(m);await store.put('bookmarks',m.id,m).catch(()=>{});toast('Halaman '+(p+1)+' ditandai')}
+ goPage(p);drawMarks();
+};
+function drawMarks(){
+ const ms=S.marks.filter(m=>m.bookId===S.cur.id).sort((a,b)=>a.page-b.page);
+ const an=S.anns.filter(a=>a.bookId===S.cur.id).sort((a,b)=>a.page-b.page||a.at-b.at);
+ $('#annList').innerHTML=an.length?an.map(a=>`<li><button data-go="${a.page}" class="nitem c-${esc(a.color)}"><b>Hal. ${a.page+1}</b> · ${esc(a.text.slice(0,90))}${a.text.length>90?'…':''}${a.note?`<br><span class="small mute">${esc(a.note.slice(0,100))}</span>`:''}</button></li>`).join(''):'<li class="mute small">Belum ada. Pilih teks di halaman untuk menyorot.</li>';
+ $('#markList').innerHTML=ms.length?ms.map(m=>`<li><button data-go="${m.page}"><b>Hal. ${m.page+1}</b> · ${esc(S.cur.chapters[chOfPage(S.cur,m.page)].title)}<br><span class="small mute">${esc(m.note)}…</span></button></li>`).join(''):'<li class="mute small">Belum ada. Tekan "Tandai" di halaman yang ingin disimpan.</li>';
+}
+$('#rdMarksBtn').onclick=()=>{drawMarks();openPanel('rdMarks')};
+$('#rdMarks').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){closePanels(true);goPage(+t.dataset.go)}});
+
+/* ---------- ANOTASI: sorotan, catatan, pena, aktivitas ---------- */
+const HLC=[['y','Penting'],['g','Ide'],['b','Istilah'],['p','Pertanyaan']];
+const annsFor=(p,view)=>S.anns.filter(a=>a.bookId===S.cur.id&&a.page===p&&a.view===view);
+let SEL=null,AN=null,selT;
+function selInfo(){
+ const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
+ const r=sel.getRangeAt(0);const ps=[...document.querySelectorAll('#rdText p.tx')];const segs=[];
+ ps.forEach((p,pi)=>{if(!r.intersectsNode(p))return;
+  let s=0,e=p.textContent.length;
+  if(p.contains(r.startContainer)){const x=document.createRange();x.setStart(p,0);x.setEnd(r.startContainer,r.startOffset);s=x.toString().length}
+  if(p.contains(r.endContainer)){const x=document.createRange();x.setStart(p,0);x.setEnd(r.endContainer,r.endOffset);e=x.toString().length}
+  let t=p.textContent.slice(s,e);const l=t.length-t.trimStart().length,rr=t.length-t.trimEnd().length;s+=l;e-=rr;t=t.trim();
+  if(t)segs.push({pi,s,e,text:t});
+ });
+ if(!segs.length)return null;
+ return {segs,text:segs.map(g=>g.text).join(' '),rect:r.getBoundingClientRect()};
+}
+document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(()=>{
+ if($('#rd').classList.contains('hide')||P.on||S.view==='pdf'){$('#selBar').classList.add('hide');return}
+ const s=selInfo();const bar=$('#selBar');
+ if(!s){bar.classList.add('hide');return}
+ SEL=s;bar.classList.remove('hide');
+ const bw=bar.offsetWidth,bh=bar.offsetHeight;
+ let top=s.rect.bottom+10;if(top+bh>innerHeight-90)top=Math.max(60,s.rect.top-bh-10);
+ bar.style.top=top+'px';bar.style.left=Math.max(8,Math.min(innerWidth-bw-8,s.rect.left+s.rect.width/2-bw/2))+'px';
+},250)});
+$('#selBar').addEventListener('pointerdown',e=>e.preventDefault());
+$('#selBar').addEventListener('mousedown',e=>e.preventDefault());
+$('#selBar').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||!SEL)return;const s=SEL;
+ if(b.dataset.c){await createAnn(s,b.dataset.c,'');clearSel();toast('Disorot: '+HLC.find(h=>h[0]===b.dataset.c)[1])}
+ if(b.dataset.act==='note'){clearSel();openAn({mode:'new',sel:s,color:'y'})}
+ if(b.dataset.act==='ai'){clearSel();openAn({mode:'new',sel:s,color:'b',ai:true})}
+ if(b.dataset.act==='copy'){try{await navigator.clipboard.writeText(`"${s.text}" (${S.cur.title}, hal. ${S.page+1})`);toast('Kutipan disalin')}catch(x){toast('Tidak bisa menyalin di sini')}clearSel()}
+});
+function clearSel(){try{window.getSelection().removeAllRanges()}catch(e){}$('#selBar').classList.add('hide')}
+async function createAnn(s,color,note){
+ const a={id:uid(),bookId:S.cur.id,page:S.page,view:S.view,color,segs:s.segs,text:s.text.slice(0,800),note:note||'',at:Date.now()};
+ S.anns.push(a);store.put('annots',a.id,a).catch(()=>toast('Gagal menyimpan sorotan'));goPage(S.page,{keep:true});return a;
+}
+function openAn(o){
+ closePanels(true);AN=o;const box=$('#anBox');box.classList.remove('hide');syncShade();
+ $('#anQ').textContent='“'+(o.ann?o.ann.text:o.sel.text)+'”';
+ AN.color=o.ann?o.ann.color:o.color;
+ drawAnCols();$('#anNote').value=o.ann?.note||'';
+ $('#anDel').classList.toggle('hide',o.mode!=='edit');
+ $('#anAI').classList.toggle('hide',!o.ai);$('#anAIuse').classList.add('hide');
+ if(o.ai)explain(o.sel.text);else $('#anNote').focus();
+}
+function drawAnCols(){$('#anCols').innerHTML=HLC.map(([k,l])=>`<button class="sw c-${k}" data-ac="${k}" aria-pressed="${AN.color===k}">${l}</button>`).join('')}
+$('#anCols').addEventListener('click',e=>{const k=e.target.dataset?.ac;if(k){AN.color=k;drawAnCols()}});
+async function explain(text){
+ const out=$('#anAIt');out.textContent='Claude sedang membaca…';
+ if(!sample){out.textContent='Fitur AI belum aktif.';return}
+ try{
+  const r=await sample(`Jelaskan bagian buku yang dipilih pembaca dengan bahasa sederhana dalam Bahasa Indonesia, maksimal 120 kata. Gunakan konteks halaman. Jelaskan istilah sulit bila ada. Jangan menambah fakta di luar teks; bila perlu pengetahuan umum, tandai dengan "(di luar buku)".
+Buku: ${S.cur.title}
+BAGIAN YANG DIPILIH:
+"${text}"
+KONTEKS HALAMAN ${S.page+1}:
+${(S.pages[S.page]||'').slice(0,6000)}`,{onText:({text})=>{out.textContent=text}});
+  out.textContent=r.text;$('#anAIuse').classList.remove('hide');
+ }catch(e){out.textContent=e?.code==='rate_limited'?'Batas pemakaian tercapai, coba lagi sebentar lagi.':'Belum bisa menjelaskan sekarang.'}
+}
+$('#anAIuse').onclick=()=>{const t=$('#anAIt').textContent;const n=$('#anNote');n.value=(n.value?n.value+'\n\n':'')+'Penjelasan AI: '+t};
+$('#anClose').onclick=()=>closePanels(true);
+$('#anSave').onclick=async()=>{
+ if(!AN)return;const note=$('#anNote').value.trim();
+ if(AN.mode==='new')await createAnn(AN.sel,AN.color,note);
+ else{const a=AN.ann;a.color=AN.color;a.note=note;await store.put('annots',a.id,a).catch(()=>{});goPage(S.page,{keep:true})}
+ closePanels(true);toast('Catatan disimpan');
+};
+$('#anDel').onclick=async()=>{const a=AN?.ann;if(!a)return;S.anns=S.anns.filter(x=>x!==a);await store.del('annots',a.id).catch(()=>{});closePanels(true);goPage(S.page,{keep:true});toast('Sorotan dihapus')};
+$('#rdText').addEventListener('click',e=>{
+ const m=e.target.closest('mark.an');if(!m||P.on)return;const s=window.getSelection();if(s&&!s.isCollapsed)return;
+ const a=S.anns.find(x=>x.id===m.dataset.an);if(a)openAn({mode:'edit',ann:a});
+});
+
+/* pena */
+const PENC=[['#1d4ed8','Biru'],['#c2372f','Merah'],['#1f8a4c','Hijau'],['#14213d','Hitam'],['hl','Stabilo']];
+const P={on:false,color:'#1d4ed8',w:3,erase:false};
+const inkKey=p=>S.cur.id+'_'+p+'_'+S.view;
+let inkWarned='';
+function inkTarget(){return S.view==='pdf'?$('#rdCanvas'):$('#rdText')}
+function sizeInk(){
+ if(!S.cur||!S.pages||$('#rd').classList.contains('hide'))return;
+ const t=inkTarget(),c=$('#ink'),dpr=devicePixelRatio||1;
+ c.style.left=t.offsetLeft+'px';c.style.top=t.offsetTop+'px';c.style.width=t.offsetWidth+'px';c.style.height=t.offsetHeight+'px';
+ c.width=Math.max(1,Math.round(t.offsetWidth*dpr));c.height=Math.max(1,Math.round(t.offsetHeight*dpr));drawInk();
+ const d=S.ink[inkKey(S.page)];
+ if(d?.strokes?.length&&S.view!=='pdf'&&(d.fs!==R.fs||Math.abs((d.w||0)-t.offsetWidth)>40)&&inkWarned!==inkKey(S.page)){inkWarned=inkKey(S.page);toast('Coretan dibuat dengan ukuran huruf/layar lain, posisinya bisa bergeser')}
+}
+function drawInk(extra){
+ const c=$('#ink'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
+ const d=S.ink[inkKey(S.page)];
+ for(const s of [...(d?.strokes||[]),...(extra?[extra]:[])]){
+  if(!s.pts||s.pts.length<2)continue;g.save();g.lineCap='round';g.lineJoin='round';
+  if(s.c==='hl'){g.globalAlpha=.35;g.strokeStyle='#ffd23f';g.lineWidth=s.w*4*W/600}else{g.strokeStyle=s.c;g.lineWidth=s.w*W/600}
+  g.beginPath();g.moveTo(s.pts[0][0]*W,s.pts[0][1]*H);
+  for(let i=1;i<s.pts.length-1;i++){const a=s.pts[i],b=s.pts[i+1];g.quadraticCurveTo(a[0]*W,a[1]*H,(a[0]+b[0])/2*W,(a[1]+b[1])/2*H)}
+  const l=s.pts[s.pts.length-1];g.lineTo(l[0]*W,l[1]*H);g.stroke();g.restore();
+ }
+}
+let stroke=null,inkT;
+function inkPt(e){const r=$('#ink').getBoundingClientRect();return [+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]}
+function inkDoc(){const k=inkKey(S.page);return S.ink[k]||(S.ink[k]={id:k,bookId:S.cur.id,page:S.page,view:S.view,strokes:[]})}
+function saveInk(){const d=inkDoc();d.fs=R.fs;d.w=inkTarget().offsetWidth;clearTimeout(inkT);inkT=setTimeout(()=>{const {id,...o}=d;store.put('ink',d.id,o).catch(()=>toast('Gagal menyimpan coretan'))},800);drawTicks()}
+function eraseAt(pt){const d=S.ink[inkKey(S.page)];if(!d)return;const c=$('#ink').getBoundingClientRect();const n=d.strokes.length;
+ d.strokes=d.strokes.filter(s=>!s.pts.some(q=>Math.hypot((q[0]-pt[0])*c.width,(q[1]-pt[1])*c.height)<14));if(d.strokes.length!==n){drawInk();saveInk()}}
+const ink=$('#ink');
+ink.addEventListener('pointerdown',e=>{if(!P.on)return;e.preventDefault();ink.setPointerCapture(e.pointerId);const pt=inkPt(e);
+ if(P.erase){stroke={erase:true};eraseAt(pt);return}stroke={c:P.color,w:P.w,pts:[pt]}});
+ink.addEventListener('pointermove',e=>{if(!stroke)return;const pt=inkPt(e);if(stroke.erase){eraseAt(pt);return}
+ const l=stroke.pts[stroke.pts.length-1];if(Math.hypot(pt[0]-l[0],pt[1]-l[1])<.003||stroke.pts.length>900)return;stroke.pts.push(pt);drawInk(stroke)});
+const endStroke=()=>{if(stroke&&!stroke.erase&&stroke.pts.length>1){inkDoc().strokes.push(stroke);saveInk()}stroke=null;drawInk()};
+ink.addEventListener('pointerup',endStroke);ink.addEventListener('pointercancel',endStroke);
+function setPen(on){P.on=on;$('#rd').classList.toggle('pen',on);$('#penBar').classList.toggle('hide',!on);$('#penBtn').setAttribute('aria-pressed',on);clearSel();drawPen();sizeInk()}
+function drawPen(){$('#penCols').innerHTML=PENC.map(([c,l])=>`<button class="pc" data-pc="${c}" aria-pressed="${!P.erase&&P.color===c}" aria-label="${l}" title="${l}"><i style="background:${c==='hl'?'#ffd23f':c}"></i></button>`).join('');
+ document.querySelectorAll('[data-pw]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pw===P.w));$('#penErase').setAttribute('aria-pressed',P.erase)}
+$('#penBtn').onclick=()=>{closePanels(true);setPen(!P.on)};$('#penDone').onclick=()=>setPen(false);
+$('#penBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pc){P.color=b.dataset.pc;P.erase=false}if(b.dataset.pw)P.w=+b.dataset.pw;
+ if(b.id==='penErase')P.erase=!P.erase;
+ if(b.id==='penUndo'){const d=S.ink[inkKey(S.page)];if(d?.strokes.length){d.strokes.pop();saveInk();drawInk()}}
+ if(b.id==='penClear'){const d=S.ink[inkKey(S.page)];if(d?.strokes.length){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Yakin hapus semua?';return}d.strokes=[];saveInk();drawInk()}b.dataset.sure='';b.textContent='Hapus coretan halaman'}
+ drawPen()});
+window.addEventListener('resize',()=>{if(!$('#rd').classList.contains('hide')&&S.view!=='pdf')sizeInk()});
+
+/* jejak di slider: halaman bertanda, bersorot, atau bercoret */
+function drawTicks(){
+ const b=S.cur,n=S.pages.length,m={};
+ S.anns.forEach(a=>{if(a.bookId===b.id)m[a.page]='hl'});
+ Object.values(S.ink).forEach(d=>{if(d.bookId===b.id&&d.strokes?.length&&!m[d.page])m[d.page]='ink'});
+ S.marks.forEach(k=>{if(k.bookId===b.id)m[k.page]='bm'});
+ $('#ticks').innerHTML=Object.entries(m).map(([p,t])=>`<i class="${t}" style="left:${n>1?p/(n-1)*100:0}%"></i>`).join('');
+}
+
+/* aktivitas membaca */
+const today=()=>new Date().toLocaleDateString('sv');
+let lastAct=Date.now(),statT;
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,()=>lastAct=Date.now(),{passive:true,capture:true}));
+function statOf(id){return S.stats[id]||(S.stats[id]={id,days:{}})}
+function dayOf(){const st=statOf(S.cur.id),k=today();return st.days[k]||(st.days[k]={sec:0,pages:[]})}
+function saveStat(){clearTimeout(statT);const st=S.stats[S.cur.id];statT=setTimeout(()=>store.put('stats',st.id,{days:st.days}).catch(()=>{}),4000)}
+function logPage(p){const d=dayOf();if(!d.pages.includes(p)){d.pages.push(p);saveStat()}}
+setInterval(()=>{if(!S.cur||$('#rd').classList.contains('hide')||document.visibilityState!=='visible'||Date.now()-lastAct>120000)return;dayOf().sec+=15;saveStat()},15000);
+function summary(id){
+ const days=S.stats[id]?.days||{};let sec=0;const pages=new Set();
+ Object.values(days).forEach(d=>{sec+=d.sec||0;(d.pages||[]).forEach(p=>pages.add(p))});
+ let streak=0;const d=new Date();if(!((days[d.toLocaleDateString('sv')]?.sec||0)>=60))d.setDate(d.getDate()-1);
+ while((days[d.toLocaleDateString('sv')]?.sec||0)>=60){streak++;d.setDate(d.getDate()-1)}
+ const an=S.anns.filter(a=>a.bookId===id);
+ return {min:Math.round(sec/60),pages:pages.size,streak,today:Math.round((days[today()]?.sec||0)/60),hl:an.length,notes:an.filter(a=>a.note).length,
+  ink:Object.values(S.ink).filter(k=>k.bookId===id&&k.strokes?.length).length,days};
+}
+function drawAct(){
+ if(!S.cur)return;const s=summary(S.cur.id),bars=[],d=new Date();d.setDate(d.getDate()-13);
+ for(let i=0;i<14;i++){const k=d.toLocaleDateString('sv');bars.push({k,m:Math.round((s.days[k]?.sec||0)/60),t:i===13});d.setDate(d.getDate()+1)}
+ const mx=Math.max(10,...bars.map(b=>b.m));
+ $('#act').innerHTML=`<h4>Aktivitas membaca</h4>
+ <div class="kpis"><div><b>${s.streak}</b><span>hari berturut-turut</span></div><div><b>${s.today}</b><span>menit hari ini</span></div><div><b>${s.pages}</b><span>halaman dibaca</span></div></div>
+ <div class="spark">${bars.map(b=>`<i class="${b.m?'on':''}${b.t?' t':''}" style="height:${b.m?Math.max(10,b.m/mx*100):4}%" title="${b.k}: ${b.m} menit"></i>`).join('')}</div>
+ <p class="small mute" style="margin:4px 0 10px">Menit membaca 14 hari terakhir · total ${s.min} menit</p>
+ <div class="kpis sm"><div><b>${s.hl}</b><span>sorotan</span></div><div><b>${s.notes}</b><span>catatan</span></div><div><b>${s.ink}</b><span>hal. dicoret</span></div></div>`;
+}
+
+/* tab catatan & ekspor */
+let noteFilter='all';
+function notesMd(){const b=S.cur;let md=`# Catatan: ${b.title}\n\n`;
+ b.chapters.forEach((c,i)=>{const it=S.anns.filter(a=>a.bookId===b.id&&chOfPage(b,a.page)===i).sort((x,y)=>x.page-y.page||x.at-y.at);if(!it.length)return;
+  md+=`## ${c.title}\n\n`;it.forEach(a=>{md+=`> ${a.text}\n\n— hal. ${a.page+1} · ${HLC.find(h=>h[0]===a.color)?.[1]||''}${a.note?`\n\n${a.note}`:''}\n\n`})});
+ const bm=S.marks.filter(m=>m.bookId===b.id).sort((x,y)=>x.page-y.page);if(bm.length)md+=`## Halaman ditandai\n\n${bm.map(m=>`- hal. ${m.page+1}`).join('\n')}\n`;
+ return md}
+function paneNotes(){
+ const b=S.cur;const an=S.anns.filter(a=>a.bookId===b.id&&(noteFilter==='all'||(noteFilter==='note'?a.note:a.color===noteFilter))).sort((x,y)=>x.page-y.page||x.at-y.at);
+ const groups=b.chapters.map((c,i)=>({c,items:an.filter(a=>chOfPage(b,a.page)===i)})).filter(g=>g.items.length);
+ $('#pane').innerHTML=`<h3>Catatan & sorotan</h3><p class="mute small">Di mode pembaca, pilih teks untuk menyorot, menulis catatan, atau minta penjelasan. Semuanya terkumpul di sini per bab.</p>
+ <div class="row">${[['all','Semua'],['note','Bercatatan'],...HLC].map(([k,l])=>`<button class="chip${k.length===1?' sw c-'+k:''}" data-nf="${k}" aria-pressed="${noteFilter===k}">${l}</button>`).join('')}</div>
+ <div class="row" style="margin-top:8px"><button id="expCopy">Salin sebagai Markdown</button>${downloads?'<button id="expDl">Unduh .md</button>':''}</div>
+ ${groups.length?groups.map(g=>`<h4 style="margin:20px 0 6px">${esc(g.c.title)}</h4>${g.items.map(a=>`<div class="nitem c-${a.color}"><blockquote>${esc(a.text)}</blockquote>${a.note?`<p>${esc(a.note)}</p>`:''}
+  <div class="row small"><button class="ref" data-gopg="${a.page}" data-view="${a.view}">hal. ${a.page+1}</button><span class="mute">${esc(HLC.find(h=>h[0]===a.color)?.[1]||'')}${a.view==='tr'?' · pada terjemahan':''} · ${new Date(a.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</span></div></div>`).join('')}`).join('')
+ :'<div class="card mute">Belum ada sorotan di sini. Buka mode pembaca, pilih teks, lalu pilih warna.</div>'}`;
+ $('#pane').onclick=async e=>{
+  const f=e.target.closest('[data-nf]');if(f){noteFilter=f.dataset.nf;paneNotes();return}
+  const g=e.target.closest('[data-gopg]');if(g){LS.set('bcs_tr_'+b.id,g.dataset.view==='tr');openReader(+g.dataset.gopg);return}
+  if(e.target.id==='expCopy'){try{await navigator.clipboard.writeText(notesMd());toast('Catatan disalin')}catch(x){toast('Tidak bisa menyalin di sini')}}
+  if(e.target.id==='expDl'){try{await downloads.save({filename:'catatan-'+b.title.replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-').toLowerCase()+'.md',data:notesMd()});toast('File catatan disimpan')}catch(x){}}
+ };
+}
+
+/* EPUB & sampul */
+async function epubParse(file){
+ prog('Membuka EPUB…',.05);
+ if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+ const zip=await JSZip.loadAsync(file),P=new DOMParser();
+ const cont=P.parseFromString(await zip.file('META-INF/container.xml').async('text'),'application/xml');
+ const opfPath=cont.querySelector('rootfile').getAttribute('full-path'),base=opfPath.includes('/')?opfPath.slice(0,opfPath.lastIndexOf('/')+1):'';
+ const opf=P.parseFromString(await zip.file(opfPath).async('text'),'application/xml');
+ const meta={title:opf.querySelector('metadata title')?.textContent.trim(),author:opf.querySelector('metadata creator')?.textContent.trim()};
+ const man={};opf.querySelectorAll('manifest item').forEach(it=>man[it.getAttribute('id')]={href:it.getAttribute('href'),type:it.getAttribute('media-type'),props:it.getAttribute('properties')||''});
+ const path=h=>decodeURIComponent(base+h).replace(/[^/]+\/\.\.\//g,'');
+ try{const cid=opf.querySelector('meta[name="cover"]')?.getAttribute('content');const ci=Object.values(man).find(m=>/cover-image/.test(m.props))||man[cid];
+  if(ci&&/^image\//.test(ci.type)){const f=zip.file(path(ci.href));if(f)meta.cover=new Blob([await f.async('arraybuffer')],{type:ci.type})}}catch(e){}
+ const spine=[...opf.querySelectorAll('spine itemref')].map(i=>man[i.getAttribute('idref')]).filter(m=>m&&/html/.test(m.type));
+ const pages=[],chapters=[];
+ for(let si=0;si<spine.length;si++){
+  const f=zip.file(path(spine[si].href));if(!f)continue;
+  let doc=P.parseFromString(await f.async('text'),'application/xhtml+xml');if(doc.querySelector('parsererror'))doc=P.parseFromString(await f.async('text'),'text/html');
+  const blocks=[...(doc.body||doc.documentElement).querySelectorAll('h1,h2,h3,p,li,blockquote')].map(e=>e.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
+  const words=blocks.join(' ').split(/\s+/).length;if(!blocks.length)continue;
+  const h=doc.querySelector('h1,h2,h3')?.textContent.replace(/\s+/g,' ').trim();
+  if(h&&words>120&&h.length<120)chapters.push({title:h,start:pages.length});
+  let cur=[],n=0;for(const bl of blocks){cur.push(bl);n+=bl.split(/\s+/).length;if(n>330){pages.push(cur.join('\n\n'));cur=[];n=0}}
+  if(cur.length)pages.push(cur.join('\n\n'));
+  prog(`Membaca bagian ${si+1} dari ${spine.length}`,.05+.7*(si+1)/spine.length);
+ }
+ return {pages,chapters,meta};
+}
+async function pdfCover(pdf){try{const pg=await pdf.getPage(1);const v0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:360/v0.width});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}catch(e){return null}}
+async function saveCover(book,blob){
+ if(!blob)return;
+ if(assets){try{book.coverAsset=(await assets.upload(blob)).id;return}catch(e){}}
+ try{const du=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});LS.set('bcs_cover_'+book.id,du)}catch(e){}
+}
+
+/* Reading Studio: daftar isi samping & alat AI */
+function drawRdNav(){
+ const b=S.cur,cur=chOfPage(b,S.page);
+ $('#rdNavList').innerHTML=b.chapters.map((c,i)=>{const st=chStat(b,i).st;return `<li><button data-rch="${i}" aria-current="${i===cur}"><span class="dot ${st}"></span><span><span class="pg">Bab ${i+1} · hal. ${c.start+1}</span><b>${esc(c.title)}</b></span></button></li>`}).join('');
+}
+function setNav(on){$('#rd').classList.toggle('navopen',on);$('#rdNavBtn').setAttribute('aria-pressed',on);if(innerWidth>900)LS.set('bcs_nav',on);if(on)drawRdNav();requestAnimationFrame(sizeInk)}
+$('#rdNavBtn').onclick=()=>setNav(!$('#rd').classList.contains('navopen'));
+$('#rdNavX').onclick=()=>setNav(false);
+$('#rdNavList').addEventListener('click',e=>{const t=e.target.closest('[data-rch]');if(!t)return;goPage(S.cur.chapters[+t.dataset.rch].start);if(innerWidth<=900)setNav(false)});
+$('#aiBtn').onclick=()=>{$('#aiOut').classList.add('hide');openPanel('rdAI')};
+$('#rdAI').addEventListener('click',async e=>{
+ const t=e.target.closest('[data-aitab]');
+ if(t){const ch=chOfPage(S.cur,S.page),tab=t.dataset.aitab;closeReader();openChapter(ch,tab);return}
+ if(e.target.closest('#aiExplain')){
+  const out=$('#aiOut');out.classList.remove('hide');
+  if(!sample){out.textContent='Fitur AI belum aktif.';return}
+  out.textContent='chaptr sedang membaca halaman ini…';
+  try{const r=await sample(`Jelaskan isi halaman buku berikut dalam Bahasa Indonesia yang sederhana, maksimal 150 kata: apa gagasannya, mengapa penting, dan satu contoh penerapan. Jangan menambah fakta di luar teks; bila perlu pengetahuan umum, tandai "(di luar buku)".
+Buku: ${S.cur.title} · halaman ${S.page+1}
+TEKS:
+${(S.pages[S.page]||'').slice(0,7000)}`,{onText:({text})=>{out.textContent=text}});out.textContent=r.text}
+  catch(x){out.textContent=x?.code==='rate_limited'?'Batas pemakaian tercapai, coba lagi sebentar lagi.':'Belum bisa menjelaskan sekarang.'}
+ }
+});
+
+/* ---------- PENGINGAT ---------- */
+let pick=new Set(['MO','TU','WE','TH','FR']);
+function drawDays(){$('#days').innerHTML=DAYS.map(([k,l])=>`<button data-d="${k}" aria-pressed="${pick.has(k)}">${l}</button>`).join('')}
+$('#days').addEventListener('click',e=>{const d=e.target.dataset?.d;if(!d)return;pick.has(d)?pick.delete(d):pick.add(d);drawDays()});
+function remView(){
+ show('rem');drawDays();
+ $('#remBook').innerHTML='<option value="">Buku apa saja (terakhir dibaca)</option>'+allBooks().map(b=>`<option value="${esc(b.id)}">${esc(b.title)}</option>`).join('');
+ drawRems();
+}
+function bookName(id){return id?(getBook(id)?.title||'Buku terhapus'):'Buku terakhir dibaca'}
+function drawRems(){
+ $('#remList').innerHTML=S.rems.length?S.rems.sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`<div class="rem"><span class="when">${esc(r.time)}</span><span class="what"><b>${esc(bookName(r.bookId))}</b><br><span class="small mute">${esc(r.days.map(d=>DAYS.find(x=>x[0]===d)?.[1]).join(', '))}${r.msg?' · '+esc(r.msg):''}</span></span>
+ <button data-ics="${esc(r.id)}">Ke kalender HP</button><button data-tog="${esc(r.id)}">${r.on?'Aktif':'Nonaktif'}</button><button data-delr="${esc(r.id)}" aria-label="Hapus pengingat">Hapus</button></div>`).join(''):'<p class="mute">Belum ada pengingat.</p>';
+}
+$('#remAdd').onclick=async()=>{
+ if(!pick.size){toast('Pilih minimal satu hari');return}
+ const r={id:uid(),days:DAYS.map(d=>d[0]).filter(d=>pick.has(d)),time:$('#remTime').value||'20:00',bookId:$('#remBook').value,msg:$('#remMsg').value.trim(),on:true};
+ S.rems.push(r);await store.put('reminders',r.id,r).catch(()=>toast('Gagal menyimpan'));$('#remMsg').value='';drawRems();toast('Pengingat disimpan');
+};
+$('#remList').addEventListener('click',async e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.delr){S.rems=S.rems.filter(r=>r.id!==t.dataset.delr);await store.del('reminders',t.dataset.delr).catch(()=>{});drawRems()}
+ if(t.dataset.tog){const r=S.rems.find(r=>r.id===t.dataset.tog);r.on=!r.on;await store.put('reminders',r.id,r).catch(()=>{});drawRems()}
+ if(t.dataset.ics)saveIcs(S.rems.find(r=>r.id===t.dataset.ics));
+});
+function ics(r){
+ const now=new Date(),p=n=>String(n).padStart(2,'0');const [h,m]=r.time.split(':');
+ const d=`${now.getFullYear()}${p(now.getMonth()+1)}${p(now.getDate())}`;
+ const title='Waktunya membaca: '+bookName(r.bookId);
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//chaptr//ID','BEGIN:VTIMEZONE','TZID:Asia/Jakarta','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0700','TZOFFSETTO:+0700','TZNAME:WIB','END:STANDARD','END:VTIMEZONE',
+  'BEGIN:VEVENT','UID:'+r.id+'@bookchapterstudio','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',`DTSTART;TZID=Asia/Jakarta:${d}T${h}${m}00`,`DTEND;TZID=Asia/Jakarta:${d}T${p(Math.floor((+h*60+ +m+30)/60)%24)}${p((+h*60+ +m+30)%60)}00`,
+  'RRULE:FREQ=WEEKLY;BYDAY='+r.days.join(','),'SUMMARY:'+title.replace(/[,;]/g,' '),'DESCRIPTION:'+(r.msg||'Lanjutkan dari halaman terakhir di chaptr.').replace(/[,;]/g,' '),
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title.replace(/[,;]/g,' '),'TRIGGER:-PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+}
+async function saveIcs(r){
+ const txt=ics(r);
+ if(downloads){try{await downloads.save({filename:'pengingat-baca.ics',data:txt});toast('File kalender disimpan. Buka di HP untuk menambahkannya.');return}catch(e){}}
+ $('#icsBox').classList.remove('hide');$('#icsTxt').value=txt;
+}
+$('#icsCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#icsTxt').value);toast('Disalin')}catch(e){$('#icsTxt').select()}};
+
+function checkDue(){
+ const now=new Date(),dk=['SU','MO','TU','WE','TH','FR','SA'][now.getDay()],hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ const today=now.toLocaleDateString('sv');const seen=LS.get('bcs_seen',{});
+ const due=S.rems.find(r=>r.on&&r.days.includes(dk)&&r.time<=hm&&seen[r.id]!==today);
+ if(!due)return;
+ const bid=due.bookId||LS.get('bcs_last','demo');const b=getBook(bid)||DEMO;const pg=S.progress[b.id]?.page;
+ $('#bannerTxt').textContent=`Waktunya membaca (${due.time}): ${b.title}${pg!=null?' — lanjut dari hal. '+(pg+1):''}${due.msg?' · '+due.msg:''}`;
+ $('#banner').classList.remove('hide');
+ const dismiss=()=>{seen[due.id]=today;LS.set('bcs_seen',seen);$('#banner').classList.add('hide')};
+ $('#bannerGo').onclick=()=>{dismiss();openBook(b.id,true)};$('#bannerX').onclick=dismiss;
+}
+setInterval(()=>{if($('#banner').classList.contains('hide'))checkDue()},60000);
+
+/* mulai */
+seedDemo();show('home');renderHome();
+const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+(async()=>{
+ [db,assets,sample,tts,downloads]=await Promise.all(['db','assets','sample','tts','downloads'].map(use));
+ wireTTS();await loadAll();
+})();
+}
+</script>
+<style>@keyframes pulse{from{opacity:.4}to{opacity:1}}</style>
+<style>
+#installBtn{display:none}#installBtn.on{display:inline-flex}
+.sfoot #installBtn{background:var(--gold);color:#152B25;border:0;min-height:40px;margin:0 0 12px;width:100%;justify-content:center;font-weight:600}
+#mInstall{display:none}@media(max-width:900px){#mInstall.on{display:inline-flex;background:var(--gold);color:#152B25;border:0;min-height:36px;padding:0 12px;font-size:13px;font-weight:600;margin-left:auto;margin-right:8px}}
+#offBar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;background:#202C27;color:#F8F7F2;font-size:13px;padding:7px 16px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 20px #0003}@media(max-width:900px){#offBar{bottom:calc(72px + env(safe-area-inset-bottom))}}
+</style>
+<div id="offBar" class="hide" role="status">Offline · bacaan tersimpan tetap bisa dibuka</div>
+<script>
+{
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ let deferred=null;
+ const mk=(id,label,where,first)=>{const b=document.createElement('button');b.id=id;b.textContent=label;const p=document.querySelector(where);if(p){first?p.prepend(b):p.insertBefore(b,p.lastElementChild)}return b};
+ const b1=mk('installBtn','Pasang aplikasi','.sfoot',true),b2=mk('mInstall','Pasang','#mtop');
+ const show=()=>{if(!standalone){b1.classList.add('on');b2.classList.add('on')}};
+ const hide=()=>{b1.classList.remove('on');b2.classList.remove('on')};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
+ addEventListener('appinstalled',()=>{hide();deferred=null});
+ if(ios&&!standalone)show();
+ const go=async()=>{
+  if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;hide();return}
+  const t=document.getElementById('toast');if(t){t.textContent=ios?'Di iPhone/iPad: ketuk tombol Bagikan (kotak dengan panah) lalu "Tambah ke Layar Utama".':'Buka menu browser (⋮) lalu pilih "Pasang aplikasi" atau "Tambahkan ke layar utama".';t.classList.remove('hide');setTimeout(()=>t.classList.add('hide'),6000)}
+ };
+ b1.onclick=go;b2.onclick=go;
+ const off=document.getElementById('offBar');const net=()=>off.classList.toggle('hide',navigator.onLine);addEventListener('online',net);addEventListener('offline',net);net();
+ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
